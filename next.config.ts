@@ -52,6 +52,8 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
   experimental: {
+    // Any address the site doesn't have gets "page not found" in the live pages' look (src/app/global-not-found.tsx).
+    globalNotFound: true,
     serverActions: {
       // Résumé uploads are capped at 3 MB in the action itself; leave headroom for the rest of the form.
       bodySizeLimit: "5mb",
