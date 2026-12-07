@@ -1,5 +1,12 @@
 import type { NextConfig } from "next";
 
+/**
+ * The staff site (the break tracker, the attendance dashboard and the staff portal) is its own app, xAkeshiro/sccsc-breaks,
+ * on its own Vercel project. It serves everything under /staff, and sccsc.org/staff hands every request there to it
+ * (Next.js multi-zones). STAFF_APP_URL can point a preview elsewhere.
+ */
+const STAFF_APP = (process.env.STAFF_APP_URL?.trim() || "https://sccsc-staff.vercel.app").replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   // PGlite ships WASM + data files that must be loaded from node_modules at runtime.
   serverExternalPackages: ["@electric-sql/pglite"],
@@ -27,7 +34,11 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      beforeFiles: [],
+      // Before the site's own pages and files, so nothing here can shadow the staff site.
+      beforeFiles: [
+        { source: "/staff", destination: `${STAFF_APP}/staff` },
+        { source: "/staff/:path*", destination: `${STAFF_APP}/staff/:path*` },
+      ],
       afterFiles: [],
       fallback: [
         { source: "/", destination: "/index.html" },
