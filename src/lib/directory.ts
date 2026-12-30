@@ -31,7 +31,9 @@ export type DirectoryEntry = {
 
 /** The profile group for a job title, or null when that role isn't in the directory. */
 export function groupForTitle(title: string): DirectoryGroup | null {
-  // Assistant program managers aren't in the directory, and an assistant to an executive isn't an executive.
+  // Before the executives, so that an executive assistant isn't taken for one.
+  if (/\b(executive|administrative)\s+assistant\b/i.test(title)) return "administration";
+  // Assistant program managers aren't in the directory.
   if (/\bassistant\b|\bsecretary\b/i.test(title)) return null;
   if (/\bprogram\s+manager\b/i.test(title)) return "program-manager";
   if (/\bcoordinator\b/i.test(title)) return "coordinator";
@@ -53,13 +55,12 @@ export function normalize(text: string) {
 export type DirectoryFilters = { q: string; site: string; district: string; group: string };
 
 /**
- * Whether someone is a contact for a school: they work there, or they cover its whole district. Program managers who
- * float between schools aren't a contact for any one of them.
+ * Whether someone is a contact for a school: they work there, or they're a director or coordinator for its whole
+ * district. Program managers who float between schools, and a district's office staff, aren't a contact for any one school.
  */
 function servesSite(entry: DirectoryEntry, site: string, district: DistrictId | null) {
-  return entry.sites.some(
-    (s) => s.name === site || (s.districtwide && district && s.district === district && entry.group !== "program-manager"),
-  );
+  const leads = entry.group === "executive" || entry.group === "coordinator";
+  return entry.sites.some((s) => s.name === site || (leads && s.districtwide && district && s.district === district));
 }
 
 export function filterDirectory(entries: DirectoryEntry[], { q, site, district, group }: DirectoryFilters) {

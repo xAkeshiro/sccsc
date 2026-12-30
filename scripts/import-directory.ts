@@ -143,6 +143,8 @@ function main() {
 
   const previous = new Map((JSON.parse(readFileSync(OUT, "utf8")) as DirectoryEntry[]).map((entry) => [entry.id, entry]));
   const corrections: Record<string, string | null> = existsSync(CORRECTIONS) ? JSON.parse(readFileSync(CORRECTIONS, "utf8")) : {};
+  // Matched without regard to capitals, because some names in the spreadsheet are all capitals. The correction's spelling wins.
+  const spelling = new Map(Object.keys(corrections).map((name) => [normalize(name), name]));
   const corrected = new Set<string>();
   const entries = new Map<string, DirectoryEntry>();
   const leftOut = new Map<string, number>();
@@ -153,8 +155,9 @@ function main() {
 
   for (const row of rows.slice(headerAt + 1)) {
     const get = (key: keyof typeof COLUMNS) => (at[key] < 0 ? "" : (row[at[key]] ?? ""));
-    const name = (at.name >= 0 ? displayName(get("name")) : `${get("first")} ${get("last")}`).replace(/\s+/g, " ").trim();
-    if (!name) continue;
+    const listed = (at.name >= 0 ? displayName(get("name")) : `${get("first")} ${get("last")}`).replace(/\s+/g, " ").trim();
+    if (!listed) continue;
+    const name = spelling.get(normalize(listed)) ?? listed;
     if (/\b(terminated|separated|former)\b/i.test(get("status"))) {
       terminated++;
       continue;
