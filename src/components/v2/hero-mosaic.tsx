@@ -106,7 +106,7 @@ export function HeroMosaic({ photos }: { photos: Record<Square, Photo[]> }) {
       {square("left", 2, "(min-width: 1024px) 17vw, 33vw")}
       <div
         style={{ "--order": 3 } as CSSProperties}
-        className="flex aspect-square flex-col justify-end bg-accent-600 p-3 text-white motion-safe:animate-tile sm:p-5"
+        className="flex aspect-square flex-col justify-end bg-sun-400 p-3 motion-safe:animate-tile sm:p-5"
       >
         <p className="font-garamond-text text-[clamp(1.85rem,4vw,3.9rem)] leading-none tracking-tight">13,000+</p>
         <p className="mt-1 text-xs font-medium leading-snug sm:text-base">students every school day</p>
