@@ -67,7 +67,7 @@ function place([column, row, width, height]: Box): CSSProperties {
   const across = (n: number) => `calc(${n} * ${cell} + ${n - 1} * ${GAP})`;
   return { left: from(column), top: from(row), width: across(width), height: across(height) };
 }
-const moves = "absolute transition-[left,top,width,height] duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)]";
+const gliding = "absolute transition-[left,top,width,height] duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 function watchMotion(onChange: () => void) {
@@ -93,6 +93,8 @@ export function HeroMosaic({
     () => false,
   );
   const [paused, setPaused] = useState(false);
+  // The button stays out of sight until someone points at the mosaic, taps it, or tabs to the button.
+  const [tapped, setTapped] = useState(false);
   const [step, setStep] = useState(0);
   const [shown, setShown] = useState<Record<PhotoTile, { now: number; before: number }>>(() => ({
     friends: { now: 0, before: 0 },
@@ -103,6 +105,9 @@ export function HeroMosaic({
   const at = useRef(0);
   const current = useRef(shown);
   const loaded = useRef(new Set<string>());
+  /** For each tile, the move at which each photo was last on show. */
+  const lastShown = useRef<Record<PhotoTile, Record<number, number>>>({ friends: {}, art: {}, playing: {}, reading: {} });
+  const moves = useRef(0);
   const mosaic = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -120,15 +125,22 @@ export function HeroMosaic({
       const to = LAYOUTS[at.current];
       setStep(at.current);
 
-      // Each tile that changes shape fades to its next photo as it goes.
+      // Each tile that changes shape fades, as it goes, to the photo it showed longest ago that suits its new shape.
+      moves.current++;
       const next = { ...current.current };
       for (const tile of PHOTO_TILES) {
-        const reshaped = from[tile][2] !== to[tile][2] || from[tile][3] !== to[tile][3];
+        const [, , width, height] = to[tile];
+        if (from[tile][2] === width && from[tile][3] === height) continue;
         const { now } = next[tile];
-        const photo = (now + 1) % photos[tile].length;
-        // Never fade to a photo that hasn't arrived; this tile keeps the one it has until its next change of shape.
-        const src = photos[tile][photo].src;
-        if (reshaped && photo !== now && src && loaded.current.has(src)) next[tile] = { now: photo, before: now };
+        const seen = lastShown.current[tile];
+        // Never fade to a photo that hasn't arrived; with nothing else ready, the tile keeps the one it has.
+        const ready = photos[tile]
+          .map((_, i) => i)
+          .filter((i) => i !== now && loaded.current.has(photos[tile][i].src ?? "") && (width === height || !photos[tile][i].squareOnly))
+          .sort((a, b) => (seen[a] ?? -1) - (seen[b] ?? -1));
+        if (ready.length === 0) continue;
+        seen[now] = moves.current;
+        next[tile] = { now: ready[0], before: now };
       }
       current.current = next;
       setShown(next);
@@ -138,6 +150,12 @@ export function HeroMosaic({
       observer.disconnect();
     };
   }, [moving, paused, photos]);
+
+  useEffect(() => {
+    if (!tapped) return;
+    const timer = setTimeout(() => setTapped(false), 4000);
+    return () => clearTimeout(timer);
+  }, [tapped, paused]);
 
   const layout = LAYOUTS[moving ? step : 0];
 
@@ -150,12 +168,16 @@ export function HeroMosaic({
           </li>
         ))}
       </ul>
-      <div ref={mosaic} className="relative aspect-square">
+      <div
+        ref={mosaic}
+        onPointerUp={(event) => event.pointerType === "touch" && setTapped(true)}
+        className="group/mosaic relative aspect-square"
+      >
         {PHOTO_TILES.map((tile, order) => (
           <div
             key={tile}
             style={{ ...place(layout[tile]), "--order": order } as CSSProperties}
-            className={cx(moves, "isolate overflow-hidden bg-ink-100 motion-safe:animate-tile")}
+            className={cx(gliding, "isolate overflow-hidden bg-ink-100 motion-safe:animate-tile")}
           >
             {photos[tile].map((photo, i) => {
               // The other photos load once the page is running, and only if they'll be shown.
@@ -177,7 +199,14 @@ export function HeroMosaic({
                     "object-cover",
                     // The new photo fades in over the old one, which stays put underneath until it's covered. It takes the same
                     // second as the tile's change of shape.
-                    i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] duration-[1000ms,1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]",
+                    i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] ease-[cubic-bezier(0.65,0,0.35,1)]",
+                    // A square-only photo is covered before its tile has stretched, and waits to appear until it's nearly square.
+                    i === now &&
+                      (photo.squareOnly
+                        ? "delay-[450ms] duration-[550ms,950ms]"
+                        : photos[tile][before].squareOnly
+                          ? "duration-[450ms,1400ms]"
+                          : "duration-[1000ms,1400ms]"),
                     i !== now && i === before && "z-10 scale-100 opacity-100",
                     i !== now && i !== before && "scale-110 opacity-0",
                   )}
@@ -187,7 +216,7 @@ export function HeroMosaic({
           </div>
         ))}
 
-        <div aria-hidden style={place(layout.seal)} className={cx(moves, "z-10")}>
+        <div aria-hidden style={place(layout.seal)} className={cx(gliding, "z-10")}>
           <Seal className="size-full motion-safe:animate-stamp" />
         </div>
 
@@ -219,7 +248,11 @@ export function HeroMosaic({
           <button
             type="button"
             onClick={() => setPaused(!paused)}
-            className="absolute left-2 top-2 z-30 grid size-10 place-items-center bg-ink-900/75 text-white transition-colors hover:bg-ink-900"
+            className={cx(
+              "absolute left-2 top-2 z-30 grid size-10 place-items-center bg-ink-900/75 text-white transition-[opacity,background-color] duration-300 hover:bg-ink-900",
+              "focus-visible:opacity-100 group-hover/mosaic:pointer-events-auto group-hover/mosaic:opacity-100",
+              tapped ? "opacity-100" : "pointer-events-none opacity-0",
+            )}
           >
             {paused ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
             <span className="sr-only">{paused ? "Start the moving pictures" : "Stop the moving pictures"}</span>
