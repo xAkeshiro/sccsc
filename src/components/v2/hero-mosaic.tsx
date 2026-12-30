@@ -136,7 +136,7 @@ export function HeroMosaic({
         // Never fade to a photo that hasn't arrived; with nothing else ready, the tile keeps the one it has.
         const ready = photos[tile]
           .map((_, i) => i)
-          .filter((i) => i !== now && loaded.current.has(photos[tile][i].src ?? "") && (width === height || !photos[tile][i].squareOnly))
+          .filter((i) => i !== now && loaded.current.has(photos[tile][i].src ?? "") && ((width === 1 && height === 1) || !photos[tile][i].smallOnly))
           .sort((a, b) => (seen[a] ?? -1) - (seen[b] ?? -1));
         if (ready.length === 0) continue;
         seen[now] = moves.current;
@@ -200,11 +200,11 @@ export function HeroMosaic({
                     // The new photo fades in over the old one, which stays put underneath until it's covered. It takes the same
                     // second as the tile's change of shape.
                     i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] ease-[cubic-bezier(0.65,0,0.35,1)]",
-                    // A square-only photo is covered before its tile has stretched, and waits to appear until it's nearly square.
+                    // A small-only photo is covered before its tile has stretched, and waits to appear until it has nearly shrunk.
                     i === now &&
-                      (photo.squareOnly
+                      (photo.smallOnly
                         ? "delay-[450ms] duration-[550ms,950ms]"
-                        : photos[tile][before].squareOnly
+                        : photos[tile][before].smallOnly
                           ? "duration-[450ms,1400ms]"
                           : "duration-[1000ms,1400ms]"),
                     i !== now && i === before && "z-10 scale-100 opacity-100",

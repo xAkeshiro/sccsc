@@ -13,8 +13,8 @@ export type Photo = {
   alt: string;
   /** Which part of the photo to keep when it's cropped (CSS object-position). */
   position?: string;
-  /** In the hero's mosaic, only show it while its tile is a square: a wide or tall crop would cut in too close. */
-  squareOnly?: true;
+  /** In the hero's mosaic, only show it in a small, one-cell square: wide, tall and big tiles cut in too close. */
+  smallOnly?: true;
 };
 
 /**
@@ -60,7 +60,7 @@ export const v2HeroFacts = [
 /**
  * The hero's four photo tiles. Each fades through its own list, starting with the first photo. A list can
  * be any length; a tile with one photo just stays on it. Tiles change between squares, wide and tall, so photos with the
- * people near the middle work best. Mark one that doesn't crop well `squareOnly`, and keep at least two others in its list. Stock photos too: see the note above.
+ * people near the middle work best. Mark one that doesn't crop well `smallOnly`, and keep at least two others in its list. Stock photos too: see the note above.
  */
 export const v2HeroPhotos = {
   friends: [
@@ -71,7 +71,7 @@ export const v2HeroPhotos = {
   ],
   art: [
     { src: "/photos/v2/hero-top.webp", alt: "A girl in a red sweatshirt painting at an easel", position: "100% 50%" },
-    { src: "/photos/v2/hero-top-2.webp", alt: "A girl painting a yellow shape on a small canvas", position: "50% 50%", squareOnly: true },
+    { src: "/photos/v2/hero-top-2.webp", alt: "A girl painting a yellow shape on a small canvas", position: "50% 50%", smallOnly: true },
     { src: "/photos/v2/hero-top-3.webp", alt: "A boy in a striped shirt painting at an easel", position: "35% 50%" },
   ],
   playing: [
@@ -80,7 +80,7 @@ export const v2HeroPhotos = {
     { src: "/photos/v2/hero-left-3.webp", alt: "A boy and a girl racing for a soccer ball", position: "50% 60%" },
   ],
   reading: [
-    { src: "/photos/v2/hero-right.webp", alt: "A smiling girl holding an open book in a library", position: "50% 25%", squareOnly: true },
+    { src: "/photos/v2/hero-right.webp", alt: "A smiling girl holding an open book in a library", position: "50% 25%", smallOnly: true },
     { src: "/photos/v2/hero-right-2.webp", alt: "A girl reading a large book at a library table", position: "12% 50%" },
     { src: "/photos/v2/hero-right-3.webp", alt: "A girl absorbed in a picture book", position: "30% 50%" },
   ],

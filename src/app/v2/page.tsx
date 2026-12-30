@@ -7,6 +7,7 @@ import { DistrictLogo } from "@/components/districts/district-logo";
 import { cx } from "@/components/ui";
 import { HeroMosaic } from "@/components/v2/hero-mosaic";
 import { V2Photo } from "@/components/v2/photo";
+import { ScrollReveal } from "@/components/v2/scroll-reveal";
 import { Heart } from "@/components/v2/seal";
 import { org } from "@/content/site";
 import {
@@ -30,6 +31,9 @@ export const metadata: Metadata = {
 };
 
 const wrap = "mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12";
+/** Marks something to rise into place when it's scrolled to, a beat after whatever has a lower order. */
+const rise = (order = 0) => ({ "data-reveal": "up", style: { "--i": order } as CSSProperties });
+
 const h2 = "font-instrument text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-5xl";
 
 export default function HomeV2() {
@@ -44,6 +48,7 @@ export default function HomeV2() {
       <Highlights />
       <Careers />
       <Give />
+      <ScrollReveal />
     </>
   );
 }
@@ -95,8 +100,8 @@ function Districts() {
   return (
     <section id="districts" className={cx(wrap, "scroll-mt-20 py-20 lg:py-28")}>
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <h2 className={cx(h2, "max-w-[20ch]")}>Four school districts, starting in 1998</h2>
-        <p className="max-w-[52ch] text-lg leading-relaxed text-ink-700">
+        <h2 {...rise()} className={cx(h2, "max-w-[20ch]")}>Four school districts, starting in 1998</h2>
+        <p {...rise(1)} className="max-w-[52ch] text-lg leading-relaxed text-ink-700">
           We run programs on more than 90 campuses. Each partnership is built with the district’s own leaders, principals, teachers
           and families.
         </p>
@@ -108,11 +113,11 @@ function Districts() {
             className="grid gap-x-10 gap-y-5 border-b border-ink-100 py-9 md:grid-cols-[12rem_1fr] lg:grid-cols-[12rem_1fr_1.5fr_15rem] lg:py-11"
           >
             <DistrictLogo logo={districtLogos[d.id]} className="w-48 self-start md:w-full" />
-            <div>
+            <div {...rise()}>
               <h3 className="font-instrument text-2xl font-medium leading-tight tracking-[-0.02em]">{d.name}</h3>
               <p className="mt-1.5 font-garamond-text text-2xl leading-none text-brand-600">Since {d.since === "2000s" ? "the 2000s" : d.since}</p>
             </div>
-            <div className="md:col-start-2 lg:col-start-3">
+            <div {...rise(1)} className="md:col-start-2 lg:col-start-3">
               <p className="max-w-[56ch] leading-relaxed text-ink-700">{d.body}</p>
               <Link
                 href={`/directory?district=${d.id}`}
@@ -121,11 +126,11 @@ function Districts() {
                 Find {d.name} staff
               </Link>
             </div>
-            <dl className="flex gap-8 md:col-start-2 lg:col-start-4">
+            <dl {...rise(2)} className="flex gap-8 md:col-start-2 lg:col-start-4">
               {d.facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-1 text-sm text-ink-500">{fact.label}</dt>
-                  <dd className="font-garamond-text text-4xl leading-none">{fact.value}</dd>
+                  <dd data-count className="font-garamond-text text-4xl leading-none">{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -140,27 +145,29 @@ function Partners() {
   return (
     <section id="partners" className="scroll-mt-20 bg-accent-50">
       <div className={cx(wrap, "grid gap-10 py-20 lg:grid-cols-[1fr_2fr] lg:gap-16")}>
-        <div>
+        <div {...rise()}>
           <h2 className={h2}>Who we work with</h2>
           <p className="mt-5 max-w-[36ch] text-lg leading-relaxed text-ink-700">
             Alongside our districts, these partners put tutors, service members and funding behind the work.
           </p>
         </div>
         <ul className="grid gap-px bg-accent-200 p-px sm:grid-cols-2">
-          {v2Partners.map((p) => (
+          {v2Partners.map((p, i) => (
             <li key={p.name} className="bg-accent-50 p-7">
-              {p.logo && (
-                <Image
-                  src={p.logo.src}
-                  alt=""
-                  width={p.logo.width}
-                  height={p.logo.height}
-                  sizes="240px"
-                  className="mb-6 h-14 w-auto"
-                />
-              )}
-              <h3 className="font-instrument text-xl font-medium leading-snug tracking-[-0.01em]">{p.name}</h3>
-              <p className="mt-3 leading-relaxed text-ink-700">{p.body}</p>
+              <div {...rise(i)}>
+                {p.logo && (
+                  <Image
+                    src={p.logo.src}
+                    alt=""
+                    width={p.logo.width}
+                    height={p.logo.height}
+                    sizes="240px"
+                    className="mb-6 h-14 w-auto"
+                  />
+                )}
+                <h3 className="font-instrument text-xl font-medium leading-snug tracking-[-0.01em]">{p.name}</h3>
+                <p className="mt-3 leading-relaxed text-ink-700">{p.body}</p>
+              </div>
             </li>
           ))}
           <li className="flex flex-col items-start justify-between gap-6 bg-accent-600 p-7 text-white">
@@ -178,12 +185,12 @@ function Partners() {
 function Programs() {
   return (
     <section className={cx(wrap, "py-20 lg:py-28")}>
-      <h2 className={cx(h2, "max-w-[18ch]")}>From a first book to a first paycheck</h2>
+      <h2 {...rise()} className={cx(h2, "max-w-[18ch]")}>From a first book to a first paycheck</h2>
       <div className="mt-12 grid gap-x-8 gap-y-14 lg:mt-16 lg:grid-cols-[1.35fr_1fr]">
         <ProgramCard program={v2Programs.expandedLearning} photo={v2Photos.expandedLearning} large />
         <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-1">
-          <ProgramCard program={v2Programs.youthWorkforce} photo={v2Photos.youthWorkforce} />
-          <ProgramCard program={v2Programs.experienceCorps} photo={v2Photos.experienceCorps} />
+          <ProgramCard program={v2Programs.youthWorkforce} photo={v2Photos.youthWorkforce} order={1} />
+          <ProgramCard program={v2Programs.experienceCorps} photo={v2Photos.experienceCorps} order={1} />
         </div>
       </div>
     </section>
@@ -194,28 +201,33 @@ function ProgramCard({
   program,
   photo,
   large,
+  order,
 }: {
   program: (typeof v2Programs)[keyof typeof v2Programs];
   photo: Photo;
   large?: boolean;
+  order?: number;
 }) {
   return (
     <article className="group relative flex flex-col">
       <V2Photo
         photo={photo}
+        order={order}
         sizes={large ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw"}
         className={large ? "aspect-[4/3] lg:aspect-auto lg:min-h-[30rem] lg:flex-1" : "aspect-[16/9]"}
       />
-      <h3 className={cx("mt-6 font-instrument font-medium leading-tight tracking-[-0.02em]", large ? "text-3xl lg:text-4xl" : "text-2xl")}>
-        <Link
-          href={program.href}
-          className="decoration-brand-600 decoration-2 underline-offset-8 after:absolute after:inset-0 group-hover:underline"
-        >
-          {program.name}
-        </Link>
-      </h3>
-      <p className="mt-3 font-semibold text-brand-600">{program.who}</p>
-      <p className={cx("mt-2 max-w-[52ch] leading-relaxed text-ink-700", large && "text-lg")}>{program.body}</p>
+      <div {...rise(2)}>
+        <h3 className={cx("mt-6 font-instrument font-medium leading-tight tracking-[-0.02em]", large ? "text-3xl lg:text-4xl" : "text-2xl")}>
+          <Link
+            href={program.href}
+            className="decoration-brand-600 decoration-2 underline-offset-8 after:absolute after:inset-0 group-hover:underline"
+          >
+            {program.name}
+          </Link>
+        </h3>
+        <p className="mt-3 font-semibold text-brand-600">{program.who}</p>
+        <p className={cx("mt-2 max-w-[52ch] leading-relaxed text-ink-700", large && "text-lg")}>{program.body}</p>
+      </div>
     </article>
   );
 }
@@ -224,12 +236,21 @@ function Quote() {
   return (
     <section className={cx(wrap, "pb-20 lg:pb-28")}>
       <figure className="border-t-2 border-ink-900 pt-10 lg:grid lg:grid-cols-[1fr_3fr] lg:gap-8">
-        <figcaption className="text-ink-700">
+        <figcaption {...rise()} className="text-ink-700">
           <span className="block font-semibold text-ink-900">{v2Quote.who}</span>
           on our Experience Corps tutors
         </figcaption>
-        <blockquote className="mt-6 max-w-[34ch] font-garamond-text text-3xl leading-tight sm:text-4xl lg:mt-0 lg:text-5xl">
-          &ldquo;{v2Quote.text}&rdquo;
+        <blockquote
+          data-reveal="words"
+          className="mt-6 max-w-[34ch] font-garamond-text text-3xl leading-tight sm:text-4xl lg:mt-0 lg:text-5xl"
+        >
+          {`“${v2Quote.text}”`.split(" ").map((word, i) => (
+            <Fragment key={i}>
+              <span data-word style={{ "--i": i } as CSSProperties}>
+                {word}
+              </span>{" "}
+            </Fragment>
+          ))}
         </blockquote>
       </figure>
     </section>
@@ -245,20 +266,22 @@ function Story() {
           <Heart className="w-48 sm:w-64 lg:w-full lg:max-w-md" />
           <div>
             {/* In the logo's serif, unlike the other headings: this is the part about where the Center comes from. */}
-            <h2 className="font-garamond-text text-[2.6rem] font-normal leading-[1.04] tracking-[-0.015em] sm:text-5xl lg:text-[4rem]">
+            <h2 {...rise(2)} className="font-garamond-text text-[2.6rem] font-normal leading-[1.04] tracking-[-0.015em] sm:text-5xl lg:text-[4rem]">
               The mark in our logo is <span lang="zh">&#24515;</span>. It means heart.
             </h2>
-            <p className="mt-7 max-w-[56ch] text-lg leading-relaxed">
+            <p {...rise(4)} className="mt-7 max-w-[56ch] text-lg leading-relaxed">
               The Sacramento Chinese Community Service Center opened in {org.founded} to help newly arrived Chinese immigrants find their
               footing in a new country. What began as a small support network now serves students and families of every background
               across the region.
             </p>
-            <Link
-              href="/about-us"
-              className="mt-9 inline-flex items-center gap-2 bg-white px-7 py-4 text-lg font-semibold text-brand-700 transition-colors hover:bg-brand-50"
-            >
-              Read our story <ArrowRight className="size-5" />
-            </Link>
+            <div {...rise(6)}>
+              <Link
+                href="/about-us"
+                className="mt-9 inline-flex items-center gap-2 bg-white px-7 py-4 text-lg font-semibold text-brand-700 transition-colors hover:bg-brand-50"
+              >
+                Read our story <ArrowRight className="size-5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -269,10 +292,13 @@ function Story() {
 function Highlights() {
   return (
     <section className={cx(wrap, "py-20 lg:py-28")}>
-      <h2 className={h2}>What our students have been up to</h2>
+      <h2 {...rise()} className={h2}>
+        What our students have been up to
+      </h2>
       <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-        {v2Highlights.map((item) => (
-          <li key={item.name} className="group relative border-t-4 border-brand-600 pt-6">
+        {v2Highlights.map((item, i) => (
+          <li key={item.name} data-reveal="ruled" style={{ "--i": i } as CSSProperties} className="group relative pt-7">
+            <span aria-hidden data-rule className="absolute inset-x-0 top-0 h-1 origin-left bg-brand-600" />
             <h3 className="font-instrument text-2xl font-medium leading-tight tracking-[-0.02em]">
               <Link
                 href={item.href}
@@ -295,13 +321,15 @@ function Careers() {
       <div className="mx-auto grid max-w-[90rem] lg:grid-cols-2">
         <V2Photo photo={v2Photos.careers} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-[38rem]" />
         <div className="px-5 py-16 sm:px-8 lg:px-16 lg:py-24">
-          <h2 className={h2}>Be the reason they stay after school</h2>
-          <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-300">
+          <h2 {...rise()} className={h2}>
+            Be the reason they stay after school
+          </h2>
+          <p {...rise(1)} className="mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-300">
             Our team keeps students safe, engaged and inspired at campuses across Sacramento. Find a role near you.
           </p>
           <ul className="mt-9 border-t border-white/25">
-            {v2Roles.map((role) => (
-              <li key={role.name} className="border-b border-white/25">
+            {v2Roles.map((role, i) => (
+              <li key={role.name} {...rise(i)} className="border-b border-white/25">
                 <Link href={role.href} className="group flex items-baseline justify-between gap-4 py-5">
                   <span className="text-xl font-medium decoration-accent-200 decoration-2 underline-offset-4 group-hover:underline sm:text-2xl">
                     {role.name}
@@ -326,7 +354,7 @@ function Careers() {
 function Give() {
   return (
     <section className={cx(wrap, "grid gap-12 py-20 lg:grid-cols-2 lg:gap-8 lg:py-28")}>
-      <div>
+      <div {...rise()}>
         <h2 className={h2}>Give</h2>
         <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-ink-700">
           Your support helps us provide essential programs and uplift under-served communities.
@@ -338,7 +366,7 @@ function Give() {
           Donate <ArrowRight className="size-5" />
         </Link>
       </div>
-      <div className="border-t border-ink-100 pt-12 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
+      <div {...rise(1)} className="border-t border-ink-100 pt-12 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
         <h2 className={h2}>Volunteer</h2>
         <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-ink-700">
           If you’re 50 or older, four hours a week can help a child learn to read. We provide the training.

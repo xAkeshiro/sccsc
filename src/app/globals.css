@@ -166,3 +166,62 @@
 @utility field-label {
   @apply mb-1.5 block text-sm font-semibold text-ink-900;
 }
+
+/* v2: parts of the page coming in as they're scrolled to. See components/v2/scroll-reveal.tsx. */
+@media screen {
+  [data-reveal="up"],
+  [data-reveal="ruled"] > *,
+  [data-reveal="ruled"] > [data-rule] {
+    --reveal-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-reveal="up"][data-reveal-state="shown"],
+  [data-reveal="ruled"][data-reveal-state="shown"] > * {
+    transition:
+      opacity 0.7s ease-out var(--reveal-delay),
+      translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay),
+      scale 0.8s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay);
+  }
+  [data-reveal="up"][data-reveal-state="waiting"],
+  [data-reveal="ruled"][data-reveal-state="waiting"] > :not([data-rule]) {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+  [data-reveal="ruled"][data-reveal-state="waiting"] > [data-rule] {
+    scale: 0 1;
+  }
+
+  [data-reveal="photo"][data-reveal-state="waiting"] {
+    clip-path: inset(0 0 100% 0);
+  }
+  [data-reveal="photo"][data-reveal-state="waiting"] img {
+    scale: 1.15;
+  }
+  [data-reveal="photo"][data-reveal-state="shown"] {
+    clip-path: inset(0);
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 150ms);
+  }
+
+  [data-reveal="words"][data-reveal-state="waiting"] [data-word] {
+    opacity: 0.12;
+  }
+  [data-reveal="words"][data-reveal-state="shown"] [data-word] {
+    transition: opacity 0.5s ease-out calc(var(--i, 0) * 55ms);
+  }
+
+  /* A brush stroke: down, or across for the long one. */
+  [data-reveal="strokes"] path {
+    clip-path: inset(-5%) fill-box;
+  }
+  [data-reveal="strokes"][data-reveal-state="waiting"] path {
+    clip-path: inset(-5% -5% 105% -5%) fill-box;
+  }
+  [data-reveal="strokes"][data-reveal-state="waiting"] path[data-across] {
+    clip-path: inset(-5% 105% -5% -5%) fill-box;
+  }
+  [data-reveal="strokes"][data-reveal-state="shown"] path {
+    transition: clip-path 0.45s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--i, 0) * 330ms + 200ms);
+  }
+  [data-reveal="strokes"][data-reveal-state="shown"] path[data-across] {
+    transition-duration: 0.75s;
+  }
+}
