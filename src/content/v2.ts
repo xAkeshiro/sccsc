@@ -122,21 +122,29 @@ export const v2Districts: {
   },
 ];
 
-/** TODO(client): confirm this list and add anyone missing, with logos and permission to use them. */
-export const v2Partners = [
+/** TODO(client): confirm this list and add anyone missing, with each partner's OK to show its logo. */
+export const v2Partners: {
+  name: string;
+  body: string;
+  logo?: { src: string; width: number; height: number };
+}[] = [
   {
     name: "AARP Foundation Experience Corps",
     body: "We host the Sacramento program, where adults 50 and older tutor first through third graders in reading.",
+    // The right half of the Center's own partner lockup (EC-Sacramento-2022-Lockup.webp on the current site).
+    logo: { src: "/brand/partners/aarp-experience-corps.png", width: 631, height: 168 },
   },
   {
     name: "AmeriCorps VISTA",
     body: "National service members who have worked alongside our Experience Corps team.",
+    // VISTA no longer has its own logo: AmeriCorps' brand guidelines (2026) say to use the main one for it, unaltered.
+    logo: { src: "/brand/partners/americorps.png", width: 900, height: 210 },
   },
   {
     name: "ASES, 21st CCLC and ELO-P",
     body: "The state and federal after-school programs behind our work in Elk Grove schools.",
   },
-] as const;
+];
 
 export const v2Programs = {
   expandedLearning: {

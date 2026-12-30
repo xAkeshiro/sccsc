@@ -64,11 +64,37 @@
   }
 }
 
-/* v2 (/v2, /directory). Inline, because the font variable is set on v2's own wrapper, not on <html>. */
+/* v2 (/v2, /directory). Inline, because these use variables set further down the page than <html>: the fonts on v2's
+   wrapper, and each animation's --order or --at on the element itself. */
 @theme inline {
   /* The logo's two typefaces: Instrument Sans for reading, EB Garamond for figures and quotes. */
   --font-instrument: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-garamond-text: var(--font-garamond), Garamond, Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif;
+
+  /* The hero's words rising into place, one after another (--order), and the lines under them (--at). */
+  --animate-word: word 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 75ms) backwards;
+  @keyframes word {
+    from {
+      transform: translateY(125%) rotate(6deg);
+    }
+  }
+  --animate-rise-in: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--at, 0s) backwards;
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+  /* The hero's other squares opening from the top, one after another (--order). */
+  --animate-tile: tile 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 90ms) backwards;
+  @keyframes tile {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
 }
 @theme {
   /* v2's second color, next to the logo's red. */
@@ -78,14 +104,30 @@
 
   /* The logo's seal being pressed into the hero, once. */
   --animate-stamp: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.7s backwards;
-  /* The hero's other squares opening from the top, one after another (--order). */
-  --animate-tile: tile 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 90ms) backwards;
-  @keyframes tile {
-    from {
-      clip-path: inset(0 0 100% 0);
+  /* The word "bell" swinging from its top, less each time. */
+  --animate-ring: ring 1.3s ease-in-out 1.25s;
+  @keyframes ring {
+    0%,
+    100% {
+      transform: rotate(0);
     }
-    to {
-      clip-path: inset(0);
+    12% {
+      transform: rotate(8deg);
+    }
+    28% {
+      transform: rotate(-5deg);
+    }
+    44% {
+      transform: rotate(4deg);
+    }
+    60% {
+      transform: rotate(-3deg);
+    }
+    76% {
+      transform: rotate(2deg);
+    }
+    90% {
+      transform: rotate(-1deg);
     }
   }
   @keyframes stamp {

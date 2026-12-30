@@ -1,7 +1,8 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { DistrictLogo } from "@/components/districts/district-logo";
 import { cx } from "@/components/ui";
 import { HeroMosaic } from "@/components/v2/hero-mosaic";
@@ -46,18 +47,35 @@ export default function HomeV2() {
   );
 }
 
+const headline = "When the last bell rings, we’re already there.".split(" ");
+
 function Hero() {
   return (
     <section className="mx-auto grid max-w-[90rem] items-center lg:grid-cols-2">
       <div className="px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-10">
-        <h1 className="max-w-[12ch] font-instrument text-[clamp(2.75rem,8.5vw,5rem)] font-medium leading-none tracking-[-0.04em] lg:text-[clamp(3.5rem,5.4vw,5.1rem)]">
-          When the last bell rings, we’re already there.
+        <h1 aria-label={headline.join(" ")} className="max-w-[12ch] font-instrument text-[clamp(2.75rem,8.5vw,5rem)] font-medium leading-none tracking-[-0.04em] lg:text-[clamp(3.5rem,5.4vw,5.1rem)]">
+          {headline.map((word, i) => (
+            <Fragment key={word}>
+              {/* "bell" also rings once, after the words have landed. */}
+              <span className={cx("inline-block", word === "bell" && "origin-top motion-safe:animate-ring")}>
+                {/* Each word rises from behind its own edge, clipped a little outside it so tall and low letters show. */}
+                <span className="inline-block [clip-path:inset(-0.15em_-0.08em)]">
+                  <span style={{ "--order": i } as CSSProperties} className="inline-block motion-safe:animate-word">
+                    {word}
+                  </span>
+                </span>
+              </span>{" "}
+            </Fragment>
+          ))}
         </h1>
-        <p className="mt-7 max-w-[46ch] text-lg leading-relaxed text-ink-700 sm:text-xl">
+        <p style={{ "--at": "0.55s" } as CSSProperties} className="mt-7 max-w-[46ch] text-lg leading-relaxed text-ink-700 sm:text-xl motion-safe:animate-rise-in">
           The Center runs before-school, after-school and summer programs with four Sacramento-area school districts, and has served
           this region’s families since {org.founded}.
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <div
+          style={{ "--at": "0.75s" } as CSSProperties}
+          className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 motion-safe:animate-rise-in"
+        >
           <Link
             href="/programs"
             className="inline-flex items-center gap-2 bg-brand-600 px-7 py-4 text-lg font-semibold text-white transition-colors hover:bg-brand-700"
@@ -130,6 +148,16 @@ function Partners() {
         <ul className="grid gap-px bg-accent-200 p-px sm:grid-cols-2">
           {v2Partners.map((p) => (
             <li key={p.name} className="bg-accent-50 p-7">
+              {p.logo && (
+                <Image
+                  src={p.logo.src}
+                  alt=""
+                  width={p.logo.width}
+                  height={p.logo.height}
+                  sizes="240px"
+                  className="mb-6 h-14 w-auto"
+                />
+              )}
               <h3 className="font-instrument text-xl font-medium leading-snug tracking-[-0.01em]">{p.name}</h3>
               <p className="mt-3 leading-relaxed text-ink-700">{p.body}</p>
             </li>
