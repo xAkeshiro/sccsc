@@ -84,9 +84,7 @@ public/                  ← brand/ and photos/ for the redesign, plus the WordP
 
 Only those columns and the employment status are read, so nothing else in the file reaches the site. Active and inactive staff are kept; terminated staff are left out. Site names that Paychex cuts off are completed from `src/content/site-names.ts`. Emails that aren't `@sccsc.org` are dropped. To fix a title or leave someone out without editing the spreadsheet, use `private/directory-corrections.json` (see the note at the top of `scripts/import-directory.ts`). Which titles count as executive, administration, program manager or coordinator is set by `groupForTitle` in `src/lib/directory.ts`. Photos: add the file under `public/photos/staff/` and set `photo` on the person's entry; re-importing keeps it.
 
-**This repo is public, so committing an imported `directory.json` publishes everyone in it.** To check an import first, write it to `private/` with `--out private/directory.json`. sccsc.org/directory also stays closed until `directoryOpen` in `src/content/directory.ts` is `true`.
-
-Until the spreadsheet is imported, previews show made-up "Sample" people alongside the five staff already listed on `/experience-corps-sacramento-team`, and sccsc.org/directory returns "not found".
+**This repo is public, so committing `directory.json` publishes everyone in it.** To check an import first, write it to `private/` with `--out private/directory.json`.
 
 ## Deploying to Vercel
 
@@ -157,7 +155,7 @@ The site is the **source of truth** for job postings. Other job boards copy from
 - [ ] Real photos with media releases. Homepage hero: put files in `public/photos/` and set their paths in `heroPhotos` in `src/content/site.ts`. Other placeholders take a `src` prop on `PhotoSlot` the same way.
 - [x] Official logo: drop it in `public/brand/` and set `org.logo.src` (plus its width and height) in `src/content/site.ts`. Optionally set `invertedSrc` to a white version for the dark footer.
 - [ ] Confirm the summer and early-learning program copy (`src/content/site.ts`)
-- [ ] Staff spreadsheet imported into `/directory`
+- [x] Staff spreadsheet imported into `/directory`
 - [ ] v2: confirm the partner list, swap in our own photos, and get a vector logo for the seal (`src/components/v2/seal.tsx`)
 - [ ] v2: each district's OK to show its logo, and larger SCUSD, Natomas and Twin Rivers logo pictures (`public/brand/districts/`)
 - [ ] Per-school program list for the Families page (95+ sites)

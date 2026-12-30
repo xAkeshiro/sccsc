@@ -1,42 +1,1957 @@
 [
   {
+    "id": "henry-kloczkowski",
+    "name": "Henry Kloczkowski",
+    "title": "Executive Director",
+    "group": "executive",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kevin-thai",
+    "name": "Kevin Thai",
+    "title": "Deputy Director",
+    "group": "executive",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "andrew-oen",
+    "name": "Andrew Oen",
+    "title": "CFO",
+    "group": "executive",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
     "id": "david-constancio-iii",
     "name": "David Constancio III",
-    "title": "Associate Director",
+    "title": "Program Director",
     "group": "executive",
-    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
     "email": "david@sccsc.org"
+  },
+  {
+    "id": "jason-smith",
+    "name": "Jason Smith",
+    "title": "Director",
+    "group": "executive",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "oscar-bermudez",
+    "name": "Oscar Bermudez",
+    "title": "Program Director",
+    "group": "executive",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "philip-leung",
+    "name": "Philip Leung",
+    "title": "HR Director",
+    "group": "executive",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "brian-koyasako",
+    "name": "Brian Koyasako",
+    "title": "Administration",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "chloe-malik-macdonald",
+    "name": "Chloe Malik-MacDonald",
+    "title": "Administrative Assistant",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "eden-redona",
+    "name": "Eden Redona",
+    "title": "Administrative Assistant",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "monserrath-acevedo",
+    "name": "Monserrath Acevedo",
+    "title": "Executive Assistant",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "stefani-ruiz",
+    "name": "Stefani Ruiz",
+    "title": "Fiscal Operations Manager",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "tamiece-bennett",
+    "name": "Tamiece Bennett",
+    "title": "Youth Workforce Administrative Assistant",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "zachary-tolbert",
+    "name": "Zachary Tolbert",
+    "title": "Recruitment Specialist",
+    "group": "administration",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "callista-rooks",
+    "name": "Callista Rooks",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "christina-chavez",
+    "name": "Christina Chavez",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "elizabeth-pham",
+    "name": "Elizabeth Pham",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "fhermharie-princess-lepe",
+    "name": "Fhermharie Princess Lepe",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Natomas Unified schools",
+        "district": "nusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "gerald-manangan-xiong",
+    "name": "Gerald Manangan Xiong",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
   },
   {
     "id": "gionovan-bean",
     "name": "Gionovan Bean",
-    "title": "Coordinator II",
+    "title": "Program Coordinator II",
     "group": "coordinator",
-    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
     "email": "gionovan@sccsc.org"
+  },
+  {
+    "id": "gladys-gonzalez",
+    "name": "Gladys Gonzalez",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jose-alvarez-ii",
+    "name": "Jose Alvarez II",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kiarah-smith",
+    "name": "Kiarah Smith",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "laura-gonzalez",
+    "name": "Laura Gonzalez",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "mali-caldwell",
+    "name": "Mali Caldwell",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "maria-gonzalez",
+    "name": "Maria Gonzalez",
+    "title": "Program Coordinator II",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "nethanel-harris-brown",
+    "name": "Nethanel Harris-Brown",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "samantha-rodriguez",
+    "name": "Samantha Rodriguez",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "sheng-thao",
+    "name": "Sheng Thao",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "tanya-velasquez-mullins",
+    "name": "Tanya Velasquez Mullins",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "vanessa-lopez",
+    "name": "Vanessa Lopez",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "vanessa-trejo",
+    "name": "Vanessa Trejo",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "zohra-sadid",
+    "name": "Zohra Sadid",
+    "title": "Program Coordinator",
+    "group": "coordinator",
+    "sites": [
+      {
+        "name": "All Twin Rivers Unified schools",
+        "district": "trusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "adrian-perryman-liahut",
+    "name": "Adrian Perryman-Liahut",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Foothill Oaks Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "adriana-pulido",
+    "name": "Adriana Pulido",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Maeola R. Beitzel Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "alfonso-navarro",
+    "name": "Alfonso Navarro",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Norwood Junior High",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "alfredo-tejano",
+    "name": "Alfredo Tejano",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Zehnder Ranch Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "alyson-poveda-alvarado",
+    "name": "Alyson Poveda-Alvarado",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Earl Warren Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "angel-bernabe",
+    "name": "Angel Bernabe",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "John Reith Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "angel-velazquez",
+    "name": "Angel Velazquez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Woodbine Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "annelise-epperson",
+    "name": "Annelise Epperson",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Foulks Ranch Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "anthony-cedeno",
+    "name": "Anthony Cedeno",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Tahoe Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "armando-rivera",
+    "name": "Armando Rivera",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Theodore Judah Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "ashley-lo",
+    "name": "Ashley Lo",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Caroline Wenzel Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "ashley-vang",
+    "name": "Ashley Vang",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "James A. McKee Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "belle-combs",
+    "name": "Belle Combs",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Highlands High",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "brayan-enriquez",
+    "name": "Brayan Enriquez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Golden Empire Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "brianna-chambers",
+    "name": "Brianna Chambers",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Kohler Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "bryan-torrentes",
+    "name": "Bryan Torrentes",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Rio Tierra Junior High",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "cecilia-del-toro",
+    "name": "Cecilia Del Toro",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Las Palmas Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "celeste-kong",
+    "name": "Celeste Kong",
+    "title": "Senior Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Ridgepoint TK-8",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "charles-gill",
+    "name": "Charles Gill",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "California Middle",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "christian-rodriguez-lucero",
+    "name": "Christian Rodriguez Lucero",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Ethel Phillips Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "cindy-salazar",
+    "name": "Cindy Salazar",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "David Reese Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "claudia-puga",
+    "name": "Claudia Puga",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Washington Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "cornisha-williams",
+    "name": "Cornisha Williams",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Martin Luther King, Jr.",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "dalia-alvarez-rivas",
+    "name": "Dalia Alvarez Rivas",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Rosemont High",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "daphne-cruz-vasquez",
+    "name": "Daphne Cruz Vasquez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Suy:u Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "desiree-kanemoto",
+    "name": "Desiree Kanemoto",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "T. R. Smedberg Middle",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "desiree-rodriguez",
+    "name": "Desiree Rodriguez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Florin High",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "diallo-ayodele",
+    "name": "Diallo Ayodele",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Del Paso Heights Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "diana-rivas-hernandez",
+    "name": "Diana Rivas Hernandez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "West Campus High",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "diana-soto-cuellar",
+    "name": "Diana Soto Cuellar",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Phoebe A. Hearst Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "donna-luc",
+    "name": "Donna Luc",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Abraham Lincoln Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "dung-hartin",
+    "name": "Dung Hartin",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Hiram W. Johnson High",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "edgar-ortega",
+    "name": "Edgar Ortega",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Nicholas Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "emma-mullins",
+    "name": "Emma Mullins",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Prairie Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "erica-cruz",
+    "name": "Erica Cruz",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "The Met",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "erik-harrell",
+    "name": "Erik Harrell",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Hagginwood Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "evangeline-mayorga",
+    "name": "Evangeline Mayorga",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "John Reith Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "fiorella-san-miguel-pedreros",
+    "name": "Fiorella San Miguel Pedreros",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "American Lakes",
+        "district": "nusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "gabriela-martinez",
+    "name": "Gabriela Martinez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Miwok Village Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "gina-plescia-venegas",
+    "name": "Gina Plescia-Venegas",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Isabelle Jackson Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "gladys-antonio",
+    "name": "Gladys Antonio",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Ridgepoint TK-8",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "haley-yang",
+    "name": "Haley Yang",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Hubert H. Bancroft Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "hali-henry-brown",
+    "name": "Hali Henry-Brown",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "A. M. Winn Waldorf-Inspired",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "henry-pham",
+    "name": "Henry Pham",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Isabelle Jackson Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "irene-valdez",
+    "name": "Irene Valdez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Herman Leimbach Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "isaiah-almaguer",
+    "name": "Isaiah Almaguer",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Garden Valley Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "isela-delgado-villa",
+    "name": "Isela Delgado Villa",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Matsuyama Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jacqueline-torres",
+    "name": "Jacqueline Torres",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Sierra View Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "janelle-everette",
+    "name": "Janelle Everette",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Foothill Ranch Middle",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "janet-haro",
+    "name": "Janet Haro",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Elk Grove Unified schools",
+        "district": "egusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jasmine-hood",
+    "name": "Jasmine Hood",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Samuel Jackman Middle",
+        "district": "egusd"
+      }
+    ],
+    "email": null
   },
   {
     "id": "jasmine-runfal",
     "name": "Jasmine Runfal",
-    "title": "Experience Corps Program Manager",
+    "title": "Program Manager",
     "group": "program-manager",
-    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "sites": [
+      {
+        "name": "Experience Corps Sacramento",
+        "district": null
+      }
+    ],
     "email": "jasmine@sccsc.org"
+  },
+  {
+    "id": "jeffrey-szeto",
+    "name": "Jeffrey Szeto",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Genevieve Didion",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jennifer-gutierrez-loera",
+    "name": "Jennifer Gutierrez Loera",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Cesar E. Chavez",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jennifer-mayer",
+    "name": "Jennifer Mayer",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Charles E. Mack Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jesus-mario-ruiz-ramos",
+    "name": "Jesus Mario Ruiz Ramos",
+    "title": "Senior Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Regency Park Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jonathan-ramses-jimenez-jimenez",
+    "name": "Jonathan Ramses Jimenez Jimenez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "John F. Kennedy High",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "jordan-guzman",
+    "name": "Jordan Guzman",
+    "title": "Senior Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Samuel Jackman Middle",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "joshua-johnson",
+    "name": "Joshua Johnson",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Monterey Trail High",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "josue-sabillon-melara",
+    "name": "Josue Sabillon Melara",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Valley High",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "judith-ochoa-cotto",
+    "name": "Judith Ochoa Cotto",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Rio Linda High",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kamani-jackson-maxies",
+    "name": "Kamani Jackson Maxies",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Witter Ranch Elementary",
+        "district": "nusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "katelyn-ewen",
+    "name": "Katelyn Ewen",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Samuel Kennedy Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "katherine-elizalde",
+    "name": "Katherine Elizalde",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Cesar E. Chavez",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kathy-nim",
+    "name": "Kathy Nim",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Joseph Sims Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kevin-pereira",
+    "name": "Kevin Pereira",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Mary Tsukamoto Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kirsten-johns",
+    "name": "Kirsten Johns",
+    "title": "Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kristina-carranza",
+    "name": "Kristina Carranza",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Genevieve Didion",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "kylie-scroggins",
+    "name": "Kylie Scroggins",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Creative Connections Arts Academy",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "leilani-baldo-odbert",
+    "name": "Leilani Baldo-Odbert",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Sequoia Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "leonela-zarazua",
+    "name": "Leonela Zarazua",
+    "title": "Senior Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Orchard Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "lindsey-rodriguez",
+    "name": "Lindsey Rodriguez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Dry Creek Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "lucero-vasquez-barragan",
+    "name": "Lucero Vasquez Barragan",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Bowling Green, Chacon",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "lyle-giles",
+    "name": "Lyle Giles",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Bowling Green, McCoy",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "malcolm-ajayi",
+    "name": "Malcolm Ajayi",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "James Rutter Middle",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "malik-caldwell",
+    "name": "Malik Caldwell",
+    "title": "Senior Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "manjot-singh",
+    "name": "Manjot Singh",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Edward Harris, Jr. Middle",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "maria-alejo",
+    "name": "Maria Alejo",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Frontier Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "maria-hender-madrigal",
+    "name": "Maria Hender-Madrigal",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Mary Tsukamoto Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "marissa-cedeno",
+    "name": "Marissa Cedeno",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Theodore Judah Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "melodee-jhoy-marzan",
+    "name": "Melodee Jhoy Marzan",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Creative Connections Arts Academy, Middle and High",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "mercedes-aguilar",
+    "name": "Mercedes Aguilar",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Northlake TK-8",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "mia-najar",
+    "name": "Mia Najar",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Elliott Ranch Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "michael-issa",
+    "name": "Michael Issa",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Harriet G. Eddy Middle",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "michael-jones",
+    "name": "Michael Jones",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Main office",
+        "district": null
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "michael-ramirez",
+    "name": "Michael Ramirez",
+    "title": "Senior Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "miya-meckling",
+    "name": "Miya Meckling",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "F. C. Joyce TK-8",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "mohammed-talim",
+    "name": "Mohammed Talim",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "C. K. McClatchy High",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "monica-lewis",
+    "name": "Monica Lewis",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "O. W. Erlewine Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "naeema-parrott",
+    "name": "Naeema Parrott",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Union House Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "nancy-phu",
+    "name": "Nancy Phu",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Elder Creek Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "naomi-cardenas",
+    "name": "Naomi Cardenas",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Foulks Ranch Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "natasha-ortega",
+    "name": "Natasha Ortega",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Arthur C. Butler Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "odalys-santillan",
+    "name": "Odalys Santillan",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Bannon Creek",
+        "district": "nusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "pablo-buenrostro-alcaraz",
+    "name": "Pablo Buenrostro Alcaraz",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Pacific Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "priscila-martinez",
+    "name": "Priscila Martinez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Phoebe A. Hearst Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "rebeca-rico-chavez",
+    "name": "Rebeca Rico-Chavez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Foothill High",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "roozbeh-ghaffarzadeh",
+    "name": "Roozbeh Ghaffarzadeh",
+    "title": "Senior Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "ryan-phu",
+    "name": "Ryan Phu",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Caleb Greenwood Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
   },
   {
     "id": "sabrina-cisneros",
     "name": "Sabrina Cisneros",
-    "title": "Experience Corps Program Manager",
+    "title": "Program Manager",
     "group": "program-manager",
-    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "sites": [
+      {
+        "name": "Experience Corps Sacramento",
+        "district": null
+      }
+    ],
     "email": "sabrina.cisneros@sccsc.org"
   },
   {
     "id": "sarah-posluszny",
     "name": "Sarah Posluszny",
-    "title": "Experience Corps Program Manager",
+    "title": "Program Manager",
     "group": "program-manager",
-    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "sites": [
+      {
+        "name": "Experience Corps Sacramento",
+        "district": null
+      }
+    ],
     "email": "sarah.posluszny@sccsc.org"
+  },
+  {
+    "id": "sarina-anderson",
+    "name": "Sarina Anderson",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Bowling Green, McCoy",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "scott-wreyford",
+    "name": "Scott Wreyford",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Leroy Greene Academy",
+        "district": "nusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "shari-kim-nguyen",
+    "name": "Shari Kim Nguyen",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "William Land Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "stacy-brashear",
+    "name": "Stacy Brashear",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Leonardo da Vinci K-8",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "stephon-jones",
+    "name": "Stephon Jones",
+    "title": "Senior Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "David Lubin Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "tamarrier-watson",
+    "name": "Tamarrier Watson",
+    "title": "Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "taylynn-cook",
+    "name": "Taylynn Cook",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Matsuyama Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "thai-xiong",
+    "name": "Thai Xiong",
+    "title": "Senior Program Manager, Float",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "All Sacramento City Unified schools",
+        "district": "scusd",
+        "districtwide": true
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "tony-chen",
+    "name": "Tony Chen",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "School of Engineering & Sciences",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "trinette-rawlins",
+    "name": "Trinette Rawlins",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "American Lakes",
+        "district": "nusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "vanessa-grozav",
+    "name": "Vanessa Grozav",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "John Cabrillo Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "yesenia-jimenez-hernandez",
+    "name": "Yesenia Jimenez Hernandez",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Elk Grove Elementary",
+        "district": "egusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "yulissa-santana",
+    "name": "Yulissa Santana",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Northwood Elementary",
+        "district": "trusd"
+      }
+    ],
+    "email": null
+  },
+  {
+    "id": "zea-elizabeth-marubashi",
+    "name": "Zea Elizabeth Marubashi",
+    "title": "Program Manager",
+    "group": "program-manager",
+    "sites": [
+      {
+        "name": "Washington Elementary",
+        "district": "scusd"
+      }
+    ],
+    "email": null
   }
 ]

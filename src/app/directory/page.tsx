@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { V2Shell } from "@/components/v2/shell";
-import { directory, directoryOpen, directoryReady } from "@/content/directory";
+import { directory } from "@/content/directory";
 import { DirectoryBrowser } from "./directory-browser";
 
 export const metadata: Metadata = {
   title: "Staff directory",
   description: "Find the Center’s executive staff, program managers and coordinators by school.",
-  // Sample profiles must never reach search results.
-  robots: directoryReady && directoryOpen ? undefined : { index: false, follow: false },
 };
 
 export default async function DirectoryPage({ searchParams }: PageProps<"/directory">) {
-  // sccsc.org/directory stays "not found" until the real list is in and it's been opened (src/content/directory.ts).
-  if (!(directoryReady && directoryOpen) && process.env.VERCEL_ENV === "production") notFound();
-
   const params = await searchParams;
   const param = (key: string) => (typeof params[key] === "string" ? params[key] : "");
 
