@@ -10,7 +10,6 @@ import {
   type DirectoryFilters,
   type DirectorySite,
   directoryGroups,
-  districtContacts,
   filterDirectory,
 } from "@/lib/directory";
 
@@ -57,10 +56,6 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
 
   const results = filterDirectory(entries, filters);
   const filtered = Object.values(filters).some((value) => value.trim());
-  // Under one school's own staff, the people who cover its whole district.
-  const siteDistrict = siteGroups.find((group) => group.sites.some((site) => site.name === filters.site));
-  const alsoHere =
-    filters.site && !filters.group && !filters.q.trim() ? districtContacts(entries, (siteDistrict?.id ?? null) as DirectorySite["district"]) : [];
   const menuGroups = filters.district ? siteGroups.filter((group) => group.id === filters.district) : siteGroups;
 
   return (
@@ -125,7 +120,7 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
       <div className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <p role="status" className="text-lg text-ink-700">
           {results.length === 1 ? "1 person" : `${results.length} people`}
-          {filters.site && ` at ${filters.site}`}
+          {filters.site && ` for ${filters.site}`}
         </p>
         {filtered && (
           <button
@@ -157,7 +152,6 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
           onSite={showSite}
         />
       ))}
-      <People id="district" title={`For every ${siteDistrict?.label} school`} people={alsoHere} onSite={showSite} />
     </>
   );
 }

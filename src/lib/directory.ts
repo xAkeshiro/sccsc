@@ -1,10 +1,10 @@
 import type { DistrictId } from "@/content/site";
 
-/** Who gets a profile. Everyone else on the staff list is left out by the importer. */
+/** Who gets a profile, in the order the page lists them. Everyone else on the staff list is left out by the importer. */
 export const directoryGroups = [
   { id: "executive", label: "Executive staff" },
-  { id: "program-manager", label: "Program managers" },
   { id: "coordinator", label: "Coordinators" },
+  { id: "program-manager", label: "Program managers" },
 ] as const;
 
 export type DirectoryGroup = (typeof directoryGroups)[number]["id"];
@@ -50,21 +50,21 @@ export function normalize(text: string) {
 export type DirectoryFilters = { q: string; site: string; district: string; group: string };
 
 /**
- * Who covers a whole district and helps any school in it. Shown under a school's own staff, so a family always finds
- * someone. Program managers who float between schools aren't a contact for any one of them.
+ * Whether someone is a contact for a school: they work there, or they cover its whole district. Program managers who
+ * float between schools aren't a contact for any one of them.
  */
-export function districtContacts(entries: DirectoryEntry[], district: DistrictId | null) {
-  if (!district) return [];
-  return entries.filter(
-    (entry) => entry.group !== "program-manager" && entry.sites.some((s) => s.districtwide && s.district === district),
+function servesSite(entry: DirectoryEntry, site: string, district: DistrictId | null) {
+  return entry.sites.some(
+    (s) => s.name === site || (s.districtwide && district && s.district === district && entry.group !== "program-manager"),
   );
 }
 
 export function filterDirectory(entries: DirectoryEntry[], { q, site, district, group }: DirectoryFilters) {
   const words = normalize(q).split(/\s+/).filter(Boolean);
+  const siteDistrict = entries.flatMap((entry) => entry.sites).find((s) => s.name === site)?.district ?? null;
   return entries.filter((entry) => {
     if (group && entry.group !== group) return false;
-    if (site && !entry.sites.some((s) => s.name === site)) return false;
+    if (site && !servesSite(entry, site, siteDistrict)) return false;
     if (district && !entry.sites.some((s) => s.district === district)) return false;
     const text = normalize([entry.name, entry.title, ...entry.sites.map((s) => s.name)].join(" "));
     return words.every((word) => text.includes(word));
