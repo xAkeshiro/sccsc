@@ -44,31 +44,40 @@ export const v2Photos = {
 } satisfies Record<string, Photo>;
 
 /**
- * The hero's four photo squares. Each takes turns fading through its own list, starting with the first photo. A list can
- * be any length; a square with one photo just stays on it. Stock photos too: see the note above.
+ * The hero's facts. They pop up one at a time, in this order; the first is there when the page opens. Labels need to be
+ * short: on a phone the squares are about 120px wide.
+ */
+export const v2HeroFacts = [
+  { value: "13,000+", label: "students every school day" },
+  { value: "90+", label: "partner schools" },
+  { value: "4", label: "school districts" },
+  { value: "20+", label: "years supporting communities" },
+  { value: "200+", label: "youth leaders since 2023" },
+] as const;
+
+/**
+ * The hero's four photo tiles. Each takes turns fading through its own list, starting with the first photo. A list can
+ * be any length; a tile with one photo just stays on it. Tiles change between squares, wide and tall, so photos with the
+ * people near the middle work best. Stock photos too: see the note above.
  */
 export const v2HeroPhotos = {
-  /** The big square: friends and groups. */
-  large: [
+  friends: [
     { src: "/photos/v2/hero-large.webp", alt: "Five smiling children with backpacks, standing arm in arm outside a school", position: "50% 40%" },
     { src: "/photos/v2/hero-large-2.webp", alt: "A woman reading a picture book to a circle of young children", position: "60% 40%" },
     { src: "/photos/v2/hero-large-3.webp", alt: "Two students sitting back to back with books in front of library shelves", position: "50% 60%" },
     { src: "/photos/v2/hero-large-4.webp", alt: "A boy with an arm around his friend in a school hallway", position: "85% 40%" },
   ],
-  /** Top right: making art. */
-  top: [
+  art: [
     { src: "/photos/v2/hero-top.webp", alt: "A girl in a red sweatshirt painting at an easel", position: "100% 50%" },
     { src: "/photos/v2/hero-top-2.webp", alt: "A girl painting a yellow shape on a small canvas", position: "50% 50%" },
     { src: "/photos/v2/hero-top-3.webp", alt: "A boy in a striped shirt painting at an easel", position: "35% 50%" },
   ],
-  /** Bottom left: playing outside. */
-  left: [
+  playing: [
     { src: "/photos/v2/hero-left.webp", alt: "Children chasing a soccer ball across a school field", position: "75% 50%" },
     { src: "/photos/v2/hero-left-2.webp", alt: "Children laughing as they run toward a soccer net", position: "55% 60%" },
     { src: "/photos/v2/hero-left-3.webp", alt: "A boy and a girl racing for a soccer ball", position: "50% 60%" },
   ],
-  /** Bottom right: reading. */
-  right: [
+  reading: [
     { src: "/photos/v2/hero-right.webp", alt: "A smiling girl holding an open book in a library", position: "50% 25%" },
     { src: "/photos/v2/hero-right-2.webp", alt: "A girl reading a large book at a library table", position: "12% 50%" },
     { src: "/photos/v2/hero-right-3.webp", alt: "A girl absorbed in a picture book", position: "30% 50%" },

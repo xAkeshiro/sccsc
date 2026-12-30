@@ -13,6 +13,7 @@ import {
   applyUrl,
   type Photo,
   v2Districts,
+  v2HeroFacts,
   v2HeroPhotos,
   v2Highlights,
   v2Partners,
@@ -51,7 +52,7 @@ const headline = "When the last bell rings, we’re already there.".split(" ");
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-[90rem] items-center lg:grid-cols-2">
+    <section className="mx-auto grid max-w-[90rem] items-center overflow-x-clip lg:grid-cols-2">
       <div className="px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-10">
         <h1 aria-label={headline.join(" ")} className="max-w-[12ch] font-instrument text-[clamp(2.75rem,8.5vw,5rem)] font-medium leading-none tracking-[-0.04em] lg:text-[clamp(3.5rem,5.4vw,5.1rem)]">
           {headline.map((word, i) => (
@@ -85,7 +86,7 @@ function Hero() {
           <TextLink href="#careers">Work with us</TextLink>
         </div>
       </div>
-      <HeroMosaic photos={v2HeroPhotos} />
+      <HeroMosaic photos={v2HeroPhotos} facts={v2HeroFacts} />
     </section>
   );
 }

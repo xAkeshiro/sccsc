@@ -7,10 +7,67 @@ import { cx } from "@/components/ui";
 import type { Photo } from "@/content/v2";
 import { Seal } from "./seal";
 
-/** One square changes at a time, this far apart, so each photo stays up for four turns. */
-const TURN_MS = 1900;
-const SQUARES = ["large", "right", "top", "left"] as const;
-type Square = (typeof SQUARES)[number];
+const PHOTO_TILES = ["friends", "art", "playing", "reading"] as const;
+type PhotoTile = (typeof PHOTO_TILES)[number];
+
+/** Column, row, width and height on a 3 x 3 grid. */
+type Box = [column: number, row: number, width: number, height: number];
+type Layout = Record<PhotoTile | "seal", Box> & {
+  /** Which facts are up. Each always pops up in its own cell (FACT_CELLS). */
+  facts: number[];
+};
+
+/**
+ * The arrangements the mosaic moves through, over and over. Each fills the grid exactly, and differs from the one before
+ * by a few tiles sliding or stretching into space their neighbors give up, so nothing has to jump across anything else.
+ * Facts take single cells, always as squares. If you change one, check that all nine cells are still covered once.
+ */
+const LAYOUTS: Layout[] = [
+  // friends friends seal / friends friends art / playing FACT reading
+  { friends: [0, 0, 2, 2], seal: [2, 0, 1, 1], art: [2, 1, 1, 1], playing: [0, 2, 1, 1], reading: [2, 2, 1, 1], facts: [0] },
+  // friends friends seal / playing FACT art / playing FACT reading
+  { friends: [0, 0, 2, 1], seal: [2, 0, 1, 1], art: [2, 1, 1, 1], playing: [0, 1, 1, 2], reading: [2, 2, 1, 1], facts: [0, 1] },
+  // friends friends seal / playing FACT art / playing reading reading
+  { friends: [0, 0, 2, 1], seal: [2, 0, 1, 1], art: [2, 1, 1, 1], playing: [0, 1, 1, 2], reading: [1, 2, 2, 1], facts: [1] },
+  // friends seal art / playing FACT art / playing reading reading
+  { friends: [0, 0, 1, 1], seal: [1, 0, 1, 1], art: [2, 0, 1, 2], playing: [0, 1, 1, 2], reading: [1, 2, 2, 1], facts: [1] },
+  // friends friends art / playing seal art / playing FACT reading
+  { friends: [0, 0, 2, 1], seal: [1, 1, 1, 1], art: [2, 0, 1, 2], playing: [0, 1, 1, 2], reading: [2, 2, 1, 1], facts: [2] },
+  // friends art art / seal art art / playing FACT reading
+  { friends: [0, 0, 1, 1], seal: [0, 1, 1, 1], art: [1, 0, 2, 2], playing: [0, 2, 1, 1], reading: [2, 2, 1, 1], facts: [2] },
+  // friends FACT art / playing seal art / playing FACT reading
+  { friends: [0, 0, 1, 1], seal: [1, 1, 1, 1], art: [2, 0, 1, 2], playing: [0, 1, 1, 2], reading: [2, 2, 1, 1], facts: [2, 3] },
+  // friends FACT art / playing seal art / playing reading reading
+  { friends: [0, 0, 1, 1], seal: [1, 1, 1, 1], art: [2, 0, 1, 2], playing: [0, 1, 1, 2], reading: [1, 2, 2, 1], facts: [3] },
+  // friends seal art / playing FACT art / playing reading reading
+  { friends: [0, 0, 1, 1], seal: [1, 0, 1, 1], art: [2, 0, 1, 2], playing: [0, 1, 1, 2], reading: [1, 2, 2, 1], facts: [4] },
+  // friends friends seal / playing FACT art / playing reading reading
+  { friends: [0, 0, 2, 1], seal: [2, 0, 1, 1], art: [2, 1, 1, 1], playing: [0, 1, 1, 2], reading: [1, 2, 2, 1], facts: [4] },
+  // friends friends seal / playing FACT art / playing FACT reading
+  { friends: [0, 0, 2, 1], seal: [2, 0, 1, 1], art: [2, 1, 1, 1], playing: [0, 1, 1, 2], reading: [2, 2, 1, 1], facts: [4, 0] },
+];
+
+const FACT_CELLS: Box[] = [
+  [1, 2, 1, 1],
+  [1, 1, 1, 1],
+  [1, 2, 1, 1],
+  [1, 0, 1, 1],
+  [1, 1, 1, 1],
+];
+/** Facts that are up together never share a color. */
+const FACT_COLORS = ["bg-sun-400", "bg-accent-600 text-white", "bg-sun-400", "bg-accent-600 text-white", "bg-accent-600 text-white"];
+
+/** The tiles move on one beat, a photo changes on the next, and so on. */
+const BEAT_MS = 1500;
+
+const GAP = "6px";
+function place([column, row, width, height]: Box): CSSProperties {
+  const cell = `((100% - 2 * ${GAP}) / 3)`;
+  const from = (n: number) => `calc(${n} * (${cell} + ${GAP}))`;
+  const across = (n: number) => `calc(${n} * ${cell} + ${n - 1} * ${GAP})`;
+  return { left: from(column), top: from(row), width: across(width), height: across(height) };
+}
+const moves = "absolute transition-[left,top,width,height] duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 function watchMotion(onChange: () => void) {
@@ -20,26 +77,33 @@ function watchMotion(onChange: () => void) {
 }
 
 /**
- * The hero's squares, like seals pressed side by side. The photo squares take turns fading to their next photo; the seal
- * and the number stay put. People who ask for less motion see the first photos only, and so does the server.
+ * The hero's mosaic of seals, photos and facts, which keeps rearranging itself. People who ask for less motion get the
+ * first arrangement, still, and so does the server. Screen readers get the facts as a plain list.
  */
-export function HeroMosaic({ photos }: { photos: Record<Square, Photo[]> }) {
+export function HeroMosaic({
+  photos,
+  facts,
+}: {
+  photos: Record<PhotoTile, Photo[]>;
+  facts: readonly { value: string; label: string }[];
+}) {
   const moving = useSyncExternalStore(
     watchMotion,
     () => !window.matchMedia(reducedMotion).matches,
     () => false,
   );
   const [paused, setPaused] = useState(false);
-  const [shown, setShown] = useState<Record<Square, { now: number; before: number }>>(() => ({
-    large: { now: 0, before: 0 },
-    top: { now: 0, before: 0 },
-    left: { now: 0, before: 0 },
-    right: { now: 0, before: 0 },
+  const [step, setStep] = useState(0);
+  const [shown, setShown] = useState<Record<PhotoTile, { now: number; before: number }>>(() => ({
+    friends: { now: 0, before: 0 },
+    art: { now: 0, before: 0 },
+    playing: { now: 0, before: 0 },
+    reading: { now: 0, before: 0 },
   }));
-  const turn = useRef(0);
+  const beat = useRef(0);
   const current = useRef(shown);
   const loaded = useRef(new Set<string>());
-  const grid = useRef<HTMLDivElement>(null);
+  const mosaic = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!moving || paused) return;
@@ -47,81 +111,115 @@ export function HeroMosaic({ photos }: { photos: Record<Square, Photo[]> }) {
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
     });
-    if (grid.current) observer.observe(grid.current);
+    if (mosaic.current) observer.observe(mosaic.current);
 
     const timer = setInterval(() => {
       if (!visible || document.hidden) return;
-      const square = SQUARES[turn.current % SQUARES.length];
-      turn.current++;
-      const { now } = current.current[square];
-      const next = (now + 1) % photos[square].length;
-      // Never fade to a photo that hasn't arrived; this square just tries again on its next turn.
-      const src = photos[square][next].src;
-      if (next === now || !src || !loaded.current.has(src)) return;
-      current.current = { ...current.current, [square]: { now: next, before: now } };
+      const now = ++beat.current;
+      // The first beat is left empty, for the hero's entrance to finish.
+      if (now % 2 === 0) return setStep((now / 2) % LAYOUTS.length);
+
+      const tile = PHOTO_TILES[((now - 1) / 2) % PHOTO_TILES.length];
+      const showing = current.current[tile].now;
+      const next = (showing + 1) % photos[tile].length;
+      // Never fade to a photo that hasn't arrived; this tile just tries again on its next turn.
+      const src = photos[tile][next].src;
+      if (now === 1 || next === showing || !src || !loaded.current.has(src)) return;
+      current.current = { ...current.current, [tile]: { now: next, before: showing } };
       setShown(current.current);
-    }, TURN_MS);
+    }, BEAT_MS);
     return () => {
       clearInterval(timer);
       observer.disconnect();
     };
   }, [moving, paused, photos]);
 
-  const square = (name: Square, order: number, sizes: string, className?: string) => (
-    <div style={{ "--order": order } as CSSProperties} className={cx("relative aspect-square overflow-hidden bg-ink-100 motion-safe:animate-tile", className)}>
-      {photos[name].map((photo, i) => {
-        // The other photos load once the page is running, and only if they'll be shown.
-        if (!photo.src || (i > 0 && !moving)) return null;
-        const { now, before } = shown[name];
-        return (
-          <Image
-            key={photo.src}
-            src={photo.src}
-            alt={i === now ? photo.alt : ""}
-            aria-hidden={i !== now}
-            fill
-            sizes={sizes}
-            loading="eager"
-            fetchPriority={i === 0 ? "high" : "low"}
-            onLoad={() => loaded.current.add(photo.src!)}
-            style={{ objectPosition: photo.position }}
-            className={cx(
-              "object-cover",
-              // The new photo fades in over the old one, which stays put underneath until it's covered.
-              i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] duration-[1000ms,2200ms] ease-out",
-              i !== now && i === before && "z-10 scale-100 opacity-100",
-              i !== now && i !== before && "scale-110 opacity-0",
-            )}
-          />
-        );
-      })}
-    </div>
-  );
+  const layout = LAYOUTS[moving ? step : 0];
 
   return (
-    <div ref={grid} className="relative grid grid-cols-3 gap-1.5 lg:py-1.5">
-      {square("large", 0, "(min-width: 1024px) 33vw, 67vw", "col-span-2 row-span-2")}
-      <Seal className="aspect-square w-full motion-safe:animate-stamp" />
-      {square("top", 1, "(min-width: 1024px) 17vw, 33vw")}
-      {square("left", 2, "(min-width: 1024px) 17vw, 33vw")}
-      <div
-        style={{ "--order": 3 } as CSSProperties}
-        className="flex aspect-square flex-col justify-end bg-sun-400 p-3 motion-safe:animate-tile sm:p-5"
-      >
-        <p className="font-garamond-text text-[clamp(1.85rem,4vw,3.9rem)] leading-none tracking-tight">13,000+</p>
-        <p className="mt-1 text-xs font-medium leading-snug sm:text-base">students every school day</p>
+    <div className="lg:py-1.5">
+      <ul className="sr-only">
+        {facts.map((fact) => (
+          <li key={fact.value}>
+            {fact.value} {fact.label}
+          </li>
+        ))}
+      </ul>
+      <div ref={mosaic} className="relative aspect-square">
+        {PHOTO_TILES.map((tile, order) => (
+          <div
+            key={tile}
+            style={{ ...place(layout[tile]), "--order": order } as CSSProperties}
+            className={cx(moves, "isolate overflow-hidden bg-ink-100 motion-safe:animate-tile")}
+          >
+            {photos[tile].map((photo, i) => {
+              // The other photos load once the page is running, and only if they'll be shown.
+              if (!photo.src || (i > 0 && !moving)) return null;
+              const { now, before } = shown[tile];
+              return (
+                <Image
+                  key={photo.src}
+                  src={photo.src}
+                  alt={i === now ? photo.alt : ""}
+                  aria-hidden={i !== now}
+                  fill
+                  sizes="(min-width: 1440px) 480px, (min-width: 1024px) 33vw, 67vw"
+                  loading="eager"
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  onLoad={() => loaded.current.add(photo.src!)}
+                  style={{ objectPosition: photo.position }}
+                  className={cx(
+                    "object-cover",
+                    // The new photo fades in over the old one, which stays put underneath until it's covered.
+                    i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] duration-[1000ms,2200ms] ease-out",
+                    i !== now && i === before && "z-10 scale-100 opacity-100",
+                    i !== now && i !== before && "scale-110 opacity-0",
+                  )}
+                />
+              );
+            })}
+          </div>
+        ))}
+
+        <div aria-hidden style={place(layout.seal)} className={cx(moves, "z-10")}>
+          <Seal className="size-full motion-safe:animate-stamp" />
+        </div>
+
+        {facts.map((fact, i) => {
+          const up = layout.facts.includes(i);
+          return (
+            <div
+              key={fact.value}
+              aria-hidden
+              style={{ ...place(FACT_CELLS[i]), "--order": PHOTO_TILES.length } as CSSProperties}
+              className={cx(
+                "absolute z-20 flex flex-col justify-end p-3 sm:p-5",
+                FACT_COLORS[i],
+                i === 0 && "motion-safe:animate-tile",
+                // Pops up a little past full size once its cell has mostly cleared, and shrinks away quickly.
+                "transition-[scale,rotate]",
+                up
+                  ? "scale-100 rotate-0 delay-[350ms] duration-[650ms] ease-[cubic-bezier(0.3,1.5,0.5,1)]"
+                  : "scale-0 -rotate-12 duration-[400ms] ease-in",
+              )}
+            >
+              <p className="font-garamond-text text-[clamp(1.85rem,4vw,3.9rem)] leading-none tracking-tight">{fact.value}</p>
+              <p className="mt-1 text-xs font-medium leading-snug sm:text-base">{fact.label}</p>
+            </div>
+          );
+        })}
+
+        {moving && (
+          <button
+            type="button"
+            onClick={() => setPaused(!paused)}
+            className="absolute left-2 top-2 z-30 grid size-10 place-items-center bg-ink-900/75 text-white transition-colors hover:bg-ink-900"
+          >
+            {paused ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
+            <span className="sr-only">{paused ? "Start the moving pictures" : "Stop the moving pictures"}</span>
+          </button>
+        )}
       </div>
-      {square("right", 4, "(min-width: 1024px) 17vw, 33vw")}
-      {moving && (
-        <button
-          type="button"
-          onClick={() => setPaused(!paused)}
-          className="absolute left-2 top-2 z-30 grid size-10 place-items-center bg-ink-900/75 text-white transition-colors hover:bg-ink-900 lg:top-3.5"
-        >
-          {paused ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
-          <span className="sr-only">{paused ? "Play the photos" : "Pause the photos"}</span>
-        </button>
-      )}
     </div>
   );
 }
