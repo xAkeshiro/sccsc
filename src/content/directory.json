@@ -1,0 +1,42 @@
+[
+  {
+    "id": "david-constancio-iii",
+    "name": "David Constancio III",
+    "title": "Associate Director",
+    "group": "executive",
+    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "email": "david@sccsc.org"
+  },
+  {
+    "id": "gionovan-bean",
+    "name": "Gionovan Bean",
+    "title": "Coordinator II",
+    "group": "coordinator",
+    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "email": "gionovan@sccsc.org"
+  },
+  {
+    "id": "jasmine-runfal",
+    "name": "Jasmine Runfal",
+    "title": "Experience Corps Program Manager",
+    "group": "program-manager",
+    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "email": "jasmine@sccsc.org"
+  },
+  {
+    "id": "sabrina-cisneros",
+    "name": "Sabrina Cisneros",
+    "title": "Experience Corps Program Manager",
+    "group": "program-manager",
+    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "email": "sabrina.cisneros@sccsc.org"
+  },
+  {
+    "id": "sarah-posluszny",
+    "name": "Sarah Posluszny",
+    "title": "Experience Corps Program Manager",
+    "group": "program-manager",
+    "sites": [{ "name": "Experience Corps Sacramento", "district": null }],
+    "email": "sarah.posluszny@sccsc.org"
+  }
+]

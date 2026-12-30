@@ -13,6 +13,7 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/migrate.ts --seed-if-empty",
     "admin:create": "tsx scripts/create-admin.ts",
+    "directory:import": "tsx scripts/import-directory.ts",
     "v4:build": "tsx scripts/build-v4.ts && tsx scripts/build-v4-pages.ts && tsx scripts/build-v4-not-found.ts"
   },
   "dependencies": {

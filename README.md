@@ -6,6 +6,10 @@ A redesign of [sccsc.org](https://sccsc.org) for the Sacramento Chinese Communit
 
 **The staff site (`/staff`)** is a separate app: the break tracker, the attendance dashboard (`/staff/attendance`) and the staff portal, from [xAkeshiro/sccsc-breaks](https://github.com/xAkeshiro/sccsc-breaks) on its own Vercel project (`sccsc-staff`). `next.config.ts` hands every request under `/staff` to it (a rewrite before this site's own pages and files, Next.js "multi-zones"); that app serves everything under `/staff` itself. `STAFF_APP_URL` points it elsewhere (a preview, or `http://localhost:3300` locally); it defaults to `https://sccsc-staff.vercel.app`. `/staff` is kept out of search.
 
+**The v2 redesign, in review (`/v2`):** a new home page built around the logo: its red seal with a thin white line inside the edge, the character 心 ("heart"), and Garamond headings to match its lettering. It's hidden from search, and the live home page stays at `/` until v2 is approved. Copy, districts and partners are in `src/content/v2.ts`. **The photos are temporary stock photos** (`public/photos/v2/`, credits in `CREDITS.md` there). To replace one, add the new file to that folder, then update its `src`, `alt` and `position` in `v2Photos`.
+
+**Staff directory (`/directory`):** profiles for executive staff, program managers and coordinators, searchable by school, district, role or name. See [Staff directory](#staff-directory).
+
 **Design explorations:** `/v3` is a warmer, more colorful take on the redesign's home page (home page only for now; its links go to the `/demo` pages). Its building blocks are in `src/components/v3.tsx`, and its photos, taken from the current site, are in `public/photos/v3/`.
 
 **The home page (`/`) is "v4": the original WordPress home page with more color.** The same page and content, restyled. `npm run v4:build` reads the original (kept at `public/original/index.html`, viewable at `/original` and hidden from search) and writes `public/index.html`, adding a wavy edge under the hero, two highlighted hero words, and `public/v4/v4.js` for scroll effects (the hero's entrance on load is CSS; both are skipped for visitors who prefer reduced motion). The restyling itself is in `public/v4/v4.css`. It overrides Elementor's own element styles, so any of it could also be applied to the live WordPress site. The fonts are self-hosted in `public/v4/fonts/` under the SIL Open Font License. Only the home page has the v4 look; other pages are as exported. `/v4` redirects to `/`. **Every other page is v4 too**: `scripts/build-v4-pages.ts` (also run by `npm run v4:build`) reads each original page from `public/original/<page>/index.html` (viewable at `/original/<page>`, hidden from search) and writes the live `public/<page>/index.html`, styled by `public/v4/v4.css` plus `public/v4/v4-pages.css`, with scroll effects from `public/v4/v4-pages.js`. They're themed generically: each page's photo banner, grey panels, white cards, heart labels and brush-underlined headings are tagged from its own styles. Old `/v4/<page>` links redirect to `/<page>`. After refreshing the WordPress export, copy its page files into `public/original/` (not `public/`) and re-run `npm run v4:build`. **"Page not found" is v4 too**: `scripts/build-v4-not-found.ts` (the last step of `npm run v4:build`) makes it from the built contact page, with the same header, footer, styles and scripts as every page, keeping only the photo banner, reworded. It writes `src/app/v4-not-found.generated.ts`, which `src/app/global-not-found.tsx` serves with a 404 for any address the site doesn't have (Next's `globalNotFound`, so the redesign's root layout doesn't apply). The redesign's pages under `/demo` keep `src/app/not-found.tsx` for what they don't find (a job that's gone).
@@ -69,6 +73,18 @@ scripts/                 ← migrate, seed, create-admin
 drizzle/                 ← generated SQL migrations (commit these)
 public/                  ← brand/ and photos/ for the redesign, plus the WordPress export (see below)
 ```
+
+## Staff directory
+
+`/directory` reads `src/content/directory.json`, which is built from the Center's staff spreadsheet:
+
+1. Save the spreadsheet as CSV in `private/` (git ignores that folder). **Never commit it.** The columns it needs are name, job title, site(s), district and work email; separate several sites with semicolons.
+2. Run `npm run directory:import -- private/staff.csv --dry-run` and read the summary, including the job titles it left out.
+3. Run it again without `--dry-run`, then commit `directory.json`.
+
+Only those columns (and an employment status, to skip former staff) are read, so nothing else in the file reaches the site. Emails that aren't `@sccsc.org` are dropped. Which titles count as executive, program manager or coordinator is set by `groupForTitle` in `src/lib/directory.ts`. Photos: add the file under `public/photos/staff/` and set `photo` on the person's entry; re-importing keeps it.
+
+Until the spreadsheet is imported, previews show made-up "Sample" people alongside the five staff already listed on `/experience-corps-sacramento-team`, and sccsc.org/directory returns "not found".
 
 ## Deploying to Vercel
 
@@ -139,6 +155,8 @@ The site is the **source of truth** for job postings. Other job boards copy from
 - [ ] Real photos with media releases. Homepage hero: put files in `public/photos/` and set their paths in `heroPhotos` in `src/content/site.ts`. Other placeholders take a `src` prop on `PhotoSlot` the same way.
 - [x] Official logo: drop it in `public/brand/` and set `org.logo.src` (plus its width and height) in `src/content/site.ts`. Optionally set `invertedSrc` to a white version for the dark footer.
 - [ ] Confirm the summer and early-learning program copy (`src/content/site.ts`)
+- [ ] Staff spreadsheet imported into `/directory`
+- [ ] v2: confirm the partner list, swap in our own photos, and get a vector logo for the seal (`src/components/v2/seal.tsx`)
 - [ ] Per-school program list for the Families page (95+ sites)
 - [ ] Office hours and a general contact form
 - [ ] Leadership and board, and history milestones (About page)

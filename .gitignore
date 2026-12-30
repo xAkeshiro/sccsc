@@ -44,3 +44,6 @@ next-env.d.ts
 
 # local embedded Postgres (PGlite) used by `npm run dev` when DATABASE_URL is unset
 /.data
+
+# Staff spreadsheets for `npm run directory:import`. Never commit these.
+/private/

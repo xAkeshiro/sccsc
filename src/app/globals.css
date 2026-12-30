@@ -64,6 +64,21 @@
   }
 }
 
+/* v2 (/v2, /directory). Inline, because the font variable is set on v2's own wrapper, not on <html>. */
+@theme inline {
+  --font-seal: var(--font-garamond), Garamond, Georgia, serif;
+}
+@theme {
+  /* The logo's seal being pressed into the hero, once. */
+  --animate-stamp: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.25s backwards;
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.35) rotate(-5deg);
+    }
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
