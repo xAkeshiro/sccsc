@@ -10,6 +10,8 @@ A redesign of [sccsc.org](https://sccsc.org) for the Sacramento Chinese Communit
 
 **The v2 programs page (`/v2/programs`), also in review:** the three programs by age, from the live program pages and the 2023-24 Experience Corps report. Its copy and photos are in `src/content/v2-programs.ts`; pieces shared with the v2 home page are in `src/components/v2/parts.tsx`.
 
+**The v2 careers page (`/v2/careers`), also in review:** the three main roles side by side, with pay and requirements from the live job pages. Its copy and photos are in `src/content/v2-careers.ts`.
+
 **Staff directory (`/directory`):** profiles for executive staff, program managers and coordinators, searchable by school, district, role or name. See [Staff directory](#staff-directory).
 
 **Design explorations:** `/v3` is a warmer, more colorful take on the redesign's home page (home page only for now; its links go to the `/demo` pages). Its building blocks are in `src/components/v3.tsx`, and its photos, taken from the current site, are in `public/photos/v3/`.

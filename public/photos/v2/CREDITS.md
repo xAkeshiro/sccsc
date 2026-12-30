@@ -30,3 +30,7 @@ Their colors are boosted a little from the originals, and some are cropped.
 | `programs-summer.webp` | https://www.pexels.com/photo/8033873/ |
 | `programs-adults.webp` | https://www.pexels.com/photo/6248431/ |
 | `programs-interns.webp` | https://www.pexels.com/photo/6209364/ |
+| `careers-team-leader.webp` | https://www.pexels.com/photo/8538330/ |
+| `careers-manager.webp` | https://www.pexels.com/photo/8423069/ |
+| `careers-circle.webp` | https://www.pexels.com/photo/8422248/ |
+| `careers-team.webp` | https://www.pexels.com/photo/3182764/ |

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { DistrictLogo } from "@/components/districts/district-logo";
 import { cx } from "@/components/ui";
-import { h2, Headline, rise, TextLink, wrap } from "@/components/v2/parts";
+import { button, h2, Headline, rise, TextLink, wrap } from "@/components/v2/parts";
 import { V2Photo } from "@/components/v2/photo";
 import { ProgramPanels } from "@/components/v2/program-panels";
 import { ScrollReveal } from "@/components/v2/scroll-reveal";
@@ -53,8 +53,6 @@ export default function ProgramsV2() {
     </>
   );
 }
-
-const button = "inline-flex items-center gap-2 px-7 py-4 text-lg font-semibold transition-colors";
 
 function Who({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={cx("mt-3 text-lg font-semibold", className)}>{children}</p>;

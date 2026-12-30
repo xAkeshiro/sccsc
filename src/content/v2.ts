@@ -205,9 +205,9 @@ export const v2Highlights = [
 ] as const;
 
 export const v2Roles = [
-  { name: "Team Leader", type: "Part-time", href: "/careers/team-leader" },
-  { name: "Program Coordinator", type: "Full-time", href: "/careers/program-coordinator" },
-  { name: "Program Manager", type: "Full-time", href: "/careers/program-manager" },
+  { name: "Team Leader", type: "Part-time", href: "/v2/careers#team-leader" },
+  { name: "Program Coordinator", type: "Full-time", href: "/v2/careers#program-coordinator" },
+  { name: "Program Manager", type: "Full-time", href: "/v2/careers#program-manager" },
 ] as const;
 
 export const applyUrl = "https://jobs.appone.com/Sacramento-Chinese";

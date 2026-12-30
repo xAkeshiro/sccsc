@@ -13,23 +13,32 @@ export const h2 = "font-instrument text-[2rem] font-medium leading-[1.08] tracki
  */
 export const rise = (order = 0) => ({ "data-reveal": "up", style: { "--i": order } as CSSProperties });
 
-/** A page's main heading, coming in word by word. */
+/** A page's main heading, coming in word by word. A line break in it stays one on the page. */
 export function Headline({ children, className }: { children: string; className?: string }) {
+  let order = 0;
   return (
-    <h1 aria-label={children} className={cx("font-instrument font-medium leading-none tracking-[-0.04em]", className)}>
-      {children.split(" ").map((word, i) => (
-        <Fragment key={i}>
-          {/* Each word rises from behind its own edge, clipped a little outside it so tall and low letters show. */}
-          <span className="inline-block [clip-path:inset(-0.15em_-0.08em)]">
-            <span style={{ "--order": i } as CSSProperties} className="inline-block motion-safe:animate-word">
-              {word}
-            </span>
-          </span>{" "}
+    <h1 aria-label={children.replace(/\n/g, " ")} className={cx("font-instrument font-medium leading-none tracking-[-0.04em]", className)}>
+      {children.split("\n").map((line, l) => (
+        <Fragment key={l}>
+          {l > 0 && <br />}
+          {line.split(" ").map((word, i) => (
+            <Fragment key={i}>
+              {/* Each word rises from behind its own edge, clipped a little outside it so tall and low letters show. */}
+              <span className="inline-block [clip-path:inset(-0.15em_-0.08em)]">
+                <span style={{ "--order": order++ } as CSSProperties} className="inline-block motion-safe:animate-word">
+                  {word}
+                </span>
+              </span>{" "}
+            </Fragment>
+          ))}
         </Fragment>
       ))}
     </h1>
   );
 }
+
+/** A big button's size and shape; add its colors. */
+export const button = "inline-flex items-center gap-2 px-7 py-4 text-lg font-semibold transition-colors";
 
 const linkTones = {
   red: "decoration-brand-600 hover:text-brand-600",

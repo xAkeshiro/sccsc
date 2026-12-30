@@ -85,6 +85,35 @@
       transform: translateY(1.25rem);
     }
   }
+  /* The heart's brush strokes, written as the page opens, once the careers page's steps are up (--i). */
+  --animate-stroke: stroke 0.45s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--i, 0) * 300ms + 1300ms) backwards;
+  --animate-stroke-across: stroke-across 0.75s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--i, 0) * 300ms + 1300ms) backwards;
+  @keyframes stroke {
+    from {
+      clip-path: inset(-5% -5% 105% -5%) fill-box;
+    }
+    to {
+      clip-path: inset(-5%) fill-box;
+    }
+  }
+  @keyframes stroke-across {
+    from {
+      clip-path: inset(-5% 105% -5% -5%) fill-box;
+    }
+    to {
+      clip-path: inset(-5%) fill-box;
+    }
+  }
+  /* The careers page's steps rising, one after another (--order). */
+  --animate-step: step 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 220ms + 250ms) backwards;
+  @keyframes step {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   /* The hero's other squares opening from the top, one after another (--order). */
   --animate-tile: tile 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 90ms) backwards;
   @keyframes tile {

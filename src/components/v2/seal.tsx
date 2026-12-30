@@ -12,13 +12,22 @@ const HEART =
 /** Its four strokes in the order they're written: left dot, the long sweep, middle dot, right dot. */
 const STROKES = (([sweep, left, middle, right]) => [left, sweep, middle, right])(HEART.split(/(?=M)/));
 
-/** Just the character, in the current text color. It's written stroke by stroke when it's scrolled to. */
-export function Heart({ className }: { className?: string }) {
+/**
+ * Just the character, in the current text color. It's written stroke by stroke when it's scrolled to or, with `written`, as
+ * the page opens.
+ */
+export function Heart({ written, className }: { written?: boolean; className?: string }) {
   return (
-    <svg viewBox="14 14 72 72" aria-hidden data-reveal="strokes" className={cx("fill-current", className)}>
+    <svg viewBox="14 14 72 72" aria-hidden data-reveal={written ? undefined : "strokes"} className={cx("fill-current", className)}>
       {STROKES.map((stroke, i) => (
         // The strokes after the sweep wait for it: it takes longer.
-        <path key={i} d={stroke} data-across={i === 1 ? "" : undefined} style={{ "--i": i > 1 ? i + 1 : i } as CSSProperties} />
+        <path
+          key={i}
+          d={stroke}
+          data-across={i === 1 ? "" : undefined}
+          style={{ "--i": i > 1 ? i + 1 : i } as CSSProperties}
+          className={written ? (i === 1 ? "motion-safe:animate-stroke-across" : "motion-safe:animate-stroke") : undefined}
+        />
       ))}
     </svg>
   );

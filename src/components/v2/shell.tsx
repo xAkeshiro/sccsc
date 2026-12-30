@@ -14,7 +14,7 @@ function navFor(home: "/" | "/v2") {
     { href: home === "/v2" ? "/v2/programs" : "/programs", label: "Programs" },
     { href: home === "/v2" ? "/v2#districts" : "/programs/expanded-learning", label: "Districts" },
     { href: "/about-us", label: "About" },
-    { href: "/careers", label: "Careers" },
+    { href: home === "/v2" ? "/v2/careers" : "/careers", label: "Careers" },
     { href: "/directory", label: "Staff directory" },
     { href: "/contact-us", label: "Contact" },
   ];
