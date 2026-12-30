@@ -34,3 +34,6 @@ Their colors are boosted a little from the originals, and some are cropped.
 | `careers-manager.webp` | https://www.pexels.com/photo/8423069/ |
 | `careers-circle.webp` | https://www.pexels.com/photo/8422248/ |
 | `careers-team.webp` | https://www.pexels.com/photo/3182764/ |
+| `about-walk.webp` | https://www.pexels.com/photo/7943433/ |
+| `about-family.webp` | https://www.pexels.com/photo/24931388/ |
+| `about-volunteers.webp` | https://www.pexels.com/photo/6646949/ |

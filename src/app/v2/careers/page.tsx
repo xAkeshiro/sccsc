@@ -9,8 +9,8 @@ import { V2Photo } from "@/components/v2/photo";
 import { ScrollReveal } from "@/components/v2/scroll-reveal";
 import { Heart } from "@/components/v2/seal";
 import { org } from "@/content/site";
-import { applyUrl, type Photo } from "@/content/v2";
-import { careerPhotos, type CareerRole, careerRoles, teamLeaderDay, values } from "@/content/v2-careers";
+import { applyUrl, type Photo, v2Values } from "@/content/v2";
+import { careerPhotos, type CareerRole, careerRoles, teamLeaderDay } from "@/content/v2-careers";
 
 export const metadata: Metadata = {
   title: "Careers (v2 design preview)",
@@ -197,7 +197,7 @@ function Values() {
             What we stand for
           </h2>
           <dl className="mt-10 lg:mt-14">
-            {values.map((value, i) => (
+            {v2Values.map((value, i) => (
               <div
                 key={value.name}
                 data-reveal="ruled"

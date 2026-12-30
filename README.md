@@ -12,6 +12,8 @@ A redesign of [sccsc.org](https://sccsc.org) for the Sacramento Chinese Communit
 
 **The v2 careers page (`/v2/careers`), also in review:** the three main roles side by side, with pay and requirements from the live job pages. Its copy and photos are in `src/content/v2-careers.ts`.
 
+**The v2 about page (`/v2/about`), also in review:** the mission, a timeline of how the Center grew, its values, and its leadership, taken from the staff directory's executive staff. Its copy and photos are in `src/content/v2-about.ts`.
+
 **Staff directory (`/directory`):** profiles for executive staff, program managers and coordinators, searchable by school, district, role or name. See [Staff directory](#staff-directory).
 
 **Design explorations:** `/v3` is a warmer, more colorful take on the redesign's home page (home page only for now; its links go to the `/demo` pages). Its building blocks are in `src/components/v3.tsx`, and its photos, taken from the current site, are in `public/photos/v3/`.

@@ -1,8 +1,8 @@
 /**
  * Copy and photos for the v2 careers page (/v2/careers).
  *
- * The roles, pay and requirements come from the live site's job pages, and the values from its About page. The photos are
- * temporary stock photos, like the home page's: see src/content/v2.ts.
+ * The roles, pay and requirements come from the live site's job pages. The photos are temporary stock photos, like the home
+ * page's: see src/content/v2.ts.
  *
  * TODO(client): Team Leader pay starts at $17, but California's minimum wage is $17.40 from January 1, 2027. Update it here
  * and on the live job page once HR confirms the new range, and have HR check the Coordinator salary against the 2027 rules.
@@ -99,12 +99,4 @@ export const teamLeaderDay = [
   { name: "Enrichment", body: "Lead projects and activities that help them grow." },
   { name: "Recreation", body: "Get everyone up, outside and moving." },
   { name: "Mentoring", body: "Be the person who notices how they’re doing." },
-] as const;
-
-export const values = [
-  { name: "Excellence", body: "We’re always learning, growing and trying new things, so our community can thrive." },
-  { name: "Caring", body: "Everyone deserves to feel valued, supported and uplifted." },
-  { name: "Respect", body: "We honor the dignity, culture and perspective of every person we meet." },
-  { name: "Community", body: "We bring families, schools, partners and neighbors together." },
-  { name: "Teamwork", body: "Lasting change is never achieved alone." },
 ] as const;

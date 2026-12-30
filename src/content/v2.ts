@@ -211,3 +211,12 @@ export const v2Roles = [
 ] as const;
 
 export const applyUrl = "https://jobs.appone.com/Sacramento-Chinese";
+
+/** The Center's core values, from the live site's About page. */
+export const v2Values = [
+  { name: "Excellence", body: "We’re always learning, growing and trying new things, so our community can thrive." },
+  { name: "Caring", body: "Everyone deserves to feel valued, supported and uplifted." },
+  { name: "Respect", body: "We honor the dignity, culture and perspective of every person we meet." },
+  { name: "Community", body: "We bring families, schools, partners and neighbors together." },
+  { name: "Teamwork", body: "Lasting change is never achieved alone." },
+] as const;

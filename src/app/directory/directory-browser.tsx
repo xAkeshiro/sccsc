@@ -11,6 +11,7 @@ import {
   type DirectorySite,
   directoryGroups,
   filterDirectory,
+  initials,
 } from "@/lib/directory";
 
 const control = "h-14 w-full border border-ink-500 bg-white px-4 text-base text-ink-900";
@@ -192,11 +193,6 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       {children}
     </label>
   );
-}
-
-function initials(name: string) {
-  const parts = name.split(/\s+/).filter((part) => !/^(jr|sr|i{2,3}|iv)\.?$/i.test(part));
-  return [parts[0], parts.length > 1 ? parts[parts.length - 1] : ""].map((part) => part?.[0] ?? "").join("");
 }
 
 const SITES_SHOWN = 4;

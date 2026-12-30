@@ -74,3 +74,9 @@ export function filterDirectory(entries: DirectoryEntry[], { q, site, district, 
     return words.every((word) => text.includes(word));
   });
 }
+
+/** For the square shown until someone has a photo. */
+export function initials(name: string) {
+  const parts = name.split(/\s+/).filter((part) => !/^(jr|sr|i{2,3}|iv)\.?$/i.test(part));
+  return [parts[0], parts.length > 1 ? parts[parts.length - 1] : ""].map((part) => part?.[0] ?? "").join("");
+}

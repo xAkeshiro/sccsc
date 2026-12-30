@@ -13,11 +13,14 @@ export const h2 = "font-instrument text-[2rem] font-medium leading-[1.08] tracki
  */
 export const rise = (order = 0) => ({ "data-reveal": "up", style: { "--i": order } as CSSProperties });
 
-/** A page's main heading, coming in word by word. A line break in it stays one on the page. */
-export function Headline({ children, className }: { children: string; className?: string }) {
+/**
+ * A page's main heading, coming in word by word. A line break in it stays one on the page. `serif` sets it in the logo's
+ * Garamond, for where the Center comes from.
+ */
+export function Headline({ children, serif, className }: { children: string; serif?: boolean; className?: string }) {
   let order = 0;
   return (
-    <h1 aria-label={children.replace(/\n/g, " ")} className={cx("font-instrument font-medium leading-none tracking-[-0.04em]", className)}>
+    <h1 aria-label={children.replace(/\n/g, " ")} className={cx(serif ? "font-garamond-text font-normal leading-[0.95] tracking-[-0.025em]" : "font-instrument font-medium leading-none tracking-[-0.04em]", className)}>
       {children.split("\n").map((line, l) => (
         <Fragment key={l}>
           {l > 0 && <br />}

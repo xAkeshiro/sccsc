@@ -257,7 +257,7 @@ function Story() {
             </p>
             <div {...rise(6)}>
               <Link
-                href="/about-us"
+                href="/v2/about"
                 className="mt-9 inline-flex items-center gap-2 bg-white px-7 py-4 text-lg font-semibold text-brand-700 transition-colors hover:bg-brand-50"
               >
                 Read our story <ArrowRight className="size-5" />
