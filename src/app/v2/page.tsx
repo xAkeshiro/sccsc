@@ -99,7 +99,7 @@ function Districts() {
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
         <h2 {...rise()} className={cx(h2, "max-w-[20ch]")}>Four school districts, starting in 1998</h2>
         <p {...rise(1)} className="max-w-[52ch] text-lg leading-relaxed text-ink-700">
-          We run programs on more than 90 campuses. Each partnership is built with the district’s own leaders, principals, teachers
+          We run programs on more than 95 campuses. Each partnership is built with the district’s own leaders, principals, teachers
           and families.
         </p>
       </div>

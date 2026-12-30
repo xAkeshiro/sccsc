@@ -51,7 +51,7 @@ export const v2Photos = {
  */
 export const v2HeroFacts = [
   { value: "13,000+", label: "students every school day" },
-  { value: "90+", label: "partner schools" },
+  { value: "95+", label: "partner schools" },
   { value: "4", label: "school districts" },
   { value: "20+", label: "years supporting communities" },
   { value: "200+", label: "youth leaders since 2023" },
@@ -87,7 +87,9 @@ export const v2HeroPhotos = {
 } satisfies Record<string, Photo[]>;
 
 /**
- * In the order the partnerships began. Their logos are in src/lib/district-logos.ts.
+ * In the order the partnerships began. School counts are from the Center's site list of December 2026 (96 schools). A youth
+ * internship program at a school that's already on the list isn't counted again.
+ * Their logos are in src/lib/district-logos.ts.
  * TODO(client): get each district's OK to show its logo.
  */
 export const v2Districts: {
@@ -102,14 +104,14 @@ export const v2Districts: {
     since: "1998",
     name: "Sacramento City Unified",
     body: "Our very first after-school program opened here. Today it’s before-school care, TK and kindergarten readiness, K-12 after-school enrichment and summer learning.",
-    facts: [{ value: "40+", label: "schools" }],
+    facts: [{ value: "38", label: "schools" }],
   },
   {
     id: "egusd",
     since: "2000s",
     name: "Elk Grove Unified",
     body: "Homework help, literacy support and cultural enrichment, planned with site principals and district administrators as the community grew.",
-    facts: [{ value: "Dozens", label: "of after-school programs" }],
+    facts: [{ value: "28", label: "schools" }],
   },
   {
     id: "trusd",
@@ -117,7 +119,7 @@ export const v2Districts: {
     name: "Twin Rivers Unified",
     body: "Before- and after-school programs for families in North Highlands, Del Paso, Hagginwood, Rio Linda and Foothill Farms, plus paid internships at five high schools.",
     facts: [
-      { value: "26", label: "schools" },
+      { value: "25", label: "schools" },
       { value: "3,300+", label: "students a day" },
     ],
   },
@@ -127,7 +129,7 @@ export const v2Districts: {
     name: "Natomas Unified",
     body: "Through the LEAP Academy, students get academic support and structured enrichment with a strong focus on literacy.",
     facts: [
-      { value: "4", label: "schools" },
+      { value: "5", label: "schools" },
       { value: "600", label: "students" },
     ],
   },
