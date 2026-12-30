@@ -23,3 +23,10 @@ Their colors are boosted a little from the originals, and some are cropped.
 | `hero-left-3.webp` | https://www.pexels.com/photo/8927017/ |
 | `hero-right-2.webp` | https://www.pexels.com/photo/8500625/ |
 | `hero-right-3.webp` | https://www.pexels.com/photo/10638224/ |
+| `programs-students.webp` | https://www.pexels.com/photo/8457804/ |
+| `programs-teens.webp` | https://www.pexels.com/photo/7079148/ |
+| `programs-before.webp` | https://www.pexels.com/photo/8499489/ |
+| `programs-after.webp` | https://www.pexels.com/photo/8471835/ |
+| `programs-summer.webp` | https://www.pexels.com/photo/8033873/ |
+| `programs-adults.webp` | https://www.pexels.com/photo/6248431/ |
+| `programs-interns.webp` | https://www.pexels.com/photo/6209364/ |

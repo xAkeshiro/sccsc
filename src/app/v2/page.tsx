@@ -2,10 +2,11 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { type CSSProperties, Fragment } from "react";
 import { DistrictLogo } from "@/components/districts/district-logo";
 import { cx } from "@/components/ui";
 import { HeroMosaic } from "@/components/v2/hero-mosaic";
+import { h2, Headline, rise, TextLink, wrap } from "@/components/v2/parts";
 import { V2Photo } from "@/components/v2/photo";
 import { ScrollReveal } from "@/components/v2/scroll-reveal";
 import { Heart } from "@/components/v2/seal";
@@ -30,12 +31,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const wrap = "mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12";
-/** Marks something to rise into place when it's scrolled to, a beat after whatever has a lower order. */
-const rise = (order = 0) => ({ "data-reveal": "up", style: { "--i": order } as CSSProperties });
-
-const h2 = "font-instrument text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-4xl lg:text-5xl";
-
 export default function HomeV2() {
   return (
     <>
@@ -53,24 +48,13 @@ export default function HomeV2() {
   );
 }
 
-const headline = "When the last bell rings, we’re already there.".split(" ");
-
 function Hero() {
   return (
     <section className="mx-auto grid max-w-[90rem] items-center overflow-x-clip lg:grid-cols-2">
       <div className="px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-10">
-        <h1 aria-label={headline.join(" ")} className="max-w-[12ch] font-instrument text-[clamp(2.75rem,8.5vw,5rem)] font-medium leading-none tracking-[-0.04em] lg:text-[clamp(3.5rem,5.4vw,5.1rem)]">
-          {headline.map((word, i) => (
-            <Fragment key={word}>
-              {/* Each word rises from behind its own edge, clipped a little outside it so tall and low letters show. */}
-              <span className="inline-block [clip-path:inset(-0.15em_-0.08em)]">
-                <span style={{ "--order": i } as CSSProperties} className="inline-block motion-safe:animate-word">
-                  {word}
-                </span>
-              </span>{" "}
-            </Fragment>
-          ))}
-        </h1>
+        <Headline className="max-w-[12ch] text-[clamp(2.75rem,8.5vw,5rem)] lg:text-[clamp(3.5rem,5.4vw,5.1rem)]">
+          When the last bell rings, we’re already there.
+        </Headline>
         <p style={{ "--at": "0.55s" } as CSSProperties} className="mt-7 max-w-[46ch] text-lg leading-relaxed text-ink-700 sm:text-xl motion-safe:animate-rise-in">
           The Center runs before-school, after-school and summer programs with four Sacramento-area school districts, and has served
           this region’s families since {org.founded}.
@@ -80,7 +64,7 @@ function Hero() {
           className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 motion-safe:animate-rise-in"
         >
           <Link
-            href="/programs"
+            href="/v2/programs"
             className="inline-flex items-center gap-2 bg-brand-600 px-7 py-4 text-lg font-semibold text-white transition-colors hover:bg-brand-700"
           >
             Explore programs <ArrowRight className="size-5" />
@@ -169,7 +153,7 @@ function Partners() {
           ))}
           <li className="flex flex-col items-start justify-between gap-6 bg-accent-600 p-7 text-white">
             <h3 className="font-instrument text-xl font-medium leading-snug tracking-[-0.01em]">Your school or organization</h3>
-            <TextLink href="/contact-us" dark>
+            <TextLink href="/contact-us" tone="white">
               Talk to us about partnering
             </TextLink>
           </li>
@@ -376,19 +360,5 @@ function Give() {
         </Link>
       </div>
     </section>
-  );
-}
-
-function TextLink({ href, dark, children }: { href: string; dark?: boolean; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className={cx(
-        "text-lg font-semibold underline decoration-2 underline-offset-8 transition-colors",
-        dark ? "decoration-white" : "decoration-brand-600 hover:text-brand-600",
-      )}
-    >
-      {children}
-    </Link>
   );
 }

@@ -11,7 +11,7 @@ const instrument = Instrument_Sans({ variable: "--font-instrument-sans", subsets
 
 function navFor(home: "/" | "/v2") {
   return [
-    { href: "/programs", label: "Programs" },
+    { href: home === "/v2" ? "/v2/programs" : "/programs", label: "Programs" },
     { href: home === "/v2" ? "/v2#districts" : "/programs/expanded-learning", label: "Districts" },
     { href: "/about-us", label: "About" },
     { href: "/careers", label: "Careers" },

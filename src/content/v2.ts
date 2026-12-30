@@ -164,19 +164,19 @@ export const v2Programs = {
     name: "Expanded Learning",
     who: "Grades TK-12, before and after school",
     body: "Homework help, hands-on projects, the arts and time to play, at the school your child already goes to.",
-    href: "/programs/expanded-learning",
+    href: "/v2/programs#expanded-learning",
   },
   youthWorkforce: {
     name: "Youth Workforce",
     who: "High school students",
     body: "Paid work supporting elementary students, with career coaching along the way. More than 200 youth since 2023.",
-    href: "/programs/youth-workforce-program-sacramento",
+    href: "/v2/programs#youth-workforce",
   },
   experienceCorps: {
     name: "Experience Corps",
     who: "Volunteers 50 and older",
     body: "Trained tutors who help children become great readers by the end of third grade.",
-    href: "/programs/aarp-foundation-experience-corps-volunteer-tutor-program",
+    href: "/v2/programs#experience-corps",
   },
 } as const;
 
