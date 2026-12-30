@@ -82,7 +82,9 @@ public/                  ← brand/ and photos/ for the redesign, plus the WordP
 2. Run `npm run directory:import -- private/staff.csv --dry-run` and read the summary, including the job titles it left out.
 3. Run it again without `--dry-run`, then commit `directory.json`.
 
-Only those columns (and an employment status, to skip former staff) are read, so nothing else in the file reaches the site. Emails that aren't `@sccsc.org` are dropped. Which titles count as executive, program manager or coordinator is set by `groupForTitle` in `src/lib/directory.ts`. Photos: add the file under `public/photos/staff/` and set `photo` on the person's entry; re-importing keeps it.
+Only those columns and the employment status are read, so nothing else in the file reaches the site. Active and inactive staff are kept; terminated staff are left out. Site names that Paychex cuts off are completed from `src/content/site-names.ts`. Emails that aren't `@sccsc.org` are dropped. Which titles count as executive, program manager or coordinator is set by `groupForTitle` in `src/lib/directory.ts`. Photos: add the file under `public/photos/staff/` and set `photo` on the person's entry; re-importing keeps it.
+
+**This repo is public, so committing an imported `directory.json` publishes everyone in it.** To check an import first, write it to `private/` with `--out private/directory.json`. sccsc.org/directory also stays closed until `directoryOpen` in `src/content/directory.ts` is `true`.
 
 Until the spreadsheet is imported, previews show made-up "Sample" people alongside the five staff already listed on `/experience-corps-sacramento-team`, and sccsc.org/directory returns "not found".
 

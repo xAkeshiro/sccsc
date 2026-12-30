@@ -5,7 +5,14 @@ import Image from "next/image";
 import { type ReactNode, useMemo, useState } from "react";
 import { cx } from "@/components/ui";
 import { districts, org } from "@/content/site";
-import { type DirectoryEntry, type DirectoryFilters, directoryGroups, filterDirectory } from "@/lib/directory";
+import {
+  type DirectoryEntry,
+  type DirectoryFilters,
+  type DirectorySite,
+  directoryGroups,
+  districtContacts,
+  filterDirectory,
+} from "@/lib/directory";
 
 const control = "h-14 w-full border border-ink-500 bg-white px-4 text-base text-ink-900";
 const none: DirectoryFilters = { q: "", site: "", district: "", group: "" };
@@ -13,7 +20,9 @@ const none: DirectoryFilters = { q: "", site: "", district: "", group: "" };
 export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry[]; initial: DirectoryFilters }) {
   /** Every site someone is assigned to, grouped by district for the menu. */
   const siteGroups = useMemo(() => {
-    const sites = new Map(entries.flatMap((entry) => entry.sites.map((site) => [site.name, site] as const)));
+    const sites = new Map(
+      entries.flatMap((entry) => entry.sites.filter((site) => !site.districtwide).map((site) => [site.name, site] as const)),
+    );
     const sorted = [...sites.values()].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
     return [...districts.map((d) => ({ id: d.id as string | null, label: d.name })), { id: null, label: "Other programs and offices" }]
       .map((group) => ({ ...group, sites: sorted.filter((site) => site.district === group.id) }))
@@ -41,8 +50,17 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
     window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
   }
 
+  function showSite(site: DirectorySite) {
+    update(site.districtwide ? { ...none, district: site.district ?? "" } : { ...none, site: site.name });
+    window.scrollTo({ top: 0 });
+  }
+
   const results = filterDirectory(entries, filters);
   const filtered = Object.values(filters).some((value) => value.trim());
+  // Under one school's own staff, the people who cover its whole district.
+  const siteDistrict = siteGroups.find((group) => group.sites.some((site) => site.name === filters.site));
+  const alsoHere =
+    filters.site && !filters.group && !filters.q.trim() ? districtContacts(entries, (siteDistrict?.id ?? null) as DirectorySite["district"]) : [];
   const menuGroups = filters.district ? siteGroups.filter((group) => group.id === filters.district) : siteGroups;
 
   return (
@@ -130,23 +148,46 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
         </p>
       )}
 
-      {directoryGroups.map((group) => {
-        const people = results.filter((entry) => entry.group === group.id);
-        if (people.length === 0) return null;
-        return (
-          <section key={group.id} aria-labelledby={`group-${group.id}`} className="mt-12">
-            <h2 id={`group-${group.id}`} className="border-t-2 border-ink-900 pt-5 font-instrument text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
-              {group.label}
-            </h2>
-            <ul className="mt-7 grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
-              {people.map((entry) => (
-                <Profile key={entry.id} entry={entry} onSite={(site) => update({ ...none, site })} />
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+      {directoryGroups.map((group) => (
+        <People
+          key={group.id}
+          id={group.id}
+          title={group.label}
+          people={results.filter((entry) => entry.group === group.id)}
+          onSite={showSite}
+        />
+      ))}
+      <People id="district" title={`For every ${siteDistrict?.label} school`} people={alsoHere} onSite={showSite} />
     </>
+  );
+}
+
+function People({
+  id,
+  title,
+  people,
+  onSite,
+}: {
+  id: string;
+  title: string;
+  people: DirectoryEntry[];
+  onSite: (site: DirectorySite) => void;
+}) {
+  if (people.length === 0) return null;
+  return (
+    <section aria-labelledby={`group-${id}`} className="mt-12">
+      <h2
+        id={`group-${id}`}
+        className="border-t-2 border-ink-900 pt-5 font-instrument text-2xl font-medium tracking-[-0.02em] sm:text-3xl"
+      >
+        {title}
+      </h2>
+      <ul className="mt-7 grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+        {people.map((entry) => (
+          <Profile key={entry.id} entry={entry} onSite={onSite} />
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -166,7 +207,7 @@ function initials(name: string) {
 
 const SITES_SHOWN = 4;
 
-function Profile({ entry, onSite }: { entry: DirectoryEntry; onSite: (site: string) => void }) {
+function Profile({ entry, onSite }: { entry: DirectoryEntry; onSite: (site: DirectorySite) => void }) {
   const [expanded, setExpanded] = useState(false);
   const sites = expanded ? entry.sites : entry.sites.slice(0, SITES_SHOWN);
   const hidden = entry.sites.length - sites.length;
@@ -190,7 +231,7 @@ function Profile({ entry, onSite }: { entry: DirectoryEntry; onSite: (site: stri
               <li key={site.name}>
                 <button
                   type="button"
-                  onClick={() => onSite(site.name)}
+                  onClick={() => onSite(site)}
                   className="text-left underline decoration-ink-300 underline-offset-4 hover:text-brand-600 hover:decoration-brand-600"
                 >
                   {site.name}

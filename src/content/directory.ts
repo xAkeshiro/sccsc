@@ -12,6 +12,12 @@ const entries = staff as DirectoryEntry[];
 /** True once the spreadsheet is in: before that, nobody is listed at a district school. */
 export const directoryReady = entries.some((entry) => entry.sites.some((site) => site.district));
 
+/**
+ * Whether the public site shows the directory. TODO(client): decide if it's for everyone or for staff only. This repo is
+ * public, so committing the imported directory.json publishes it, whatever this says.
+ */
+export const directoryOpen: boolean = false;
+
 /** Made-up people and schools, so the search can be tried on previews before the real list is in. */
 const samples: DirectoryEntry[] = districts.flatMap((district, d) => {
   const sites = ["Elementary", "K-8", "Middle"].map((kind) => ({ name: `Sample ${kind} (${district.short})`, district: district.id }));

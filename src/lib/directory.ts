@@ -9,7 +9,12 @@ export const directoryGroups = [
 
 export type DirectoryGroup = (typeof directoryGroups)[number]["id"];
 
-export type DirectorySite = { name: string; district: DistrictId | null };
+export type DirectorySite = {
+  name: string;
+  district: DistrictId | null;
+  /** They work across the whole district, not at one school. */
+  districtwide?: true;
+};
 
 /** Everything here is sent to the browser, so it holds only what's meant to be public. */
 export type DirectoryEntry = {
@@ -25,8 +30,8 @@ export type DirectoryEntry = {
 
 /** The profile group for a job title, or null when that role isn't in the directory. */
 export function groupForTitle(title: string): DirectoryGroup | null {
-  // An assistant to an executive isn't an executive.
-  if (/\b(assistant|secretary)\s+to\b|\bexecutive\s+assistant\b/i.test(title)) return null;
+  // Assistant program managers aren't in the directory, and an assistant to an executive isn't an executive.
+  if (/\bassistant\b|\bsecretary\b/i.test(title)) return null;
   if (/\bprogram\s+manager\b/i.test(title)) return "program-manager";
   if (/\bcoordinator\b/i.test(title)) return "coordinator";
   if (/\b(chief|director|president|c[efo]o)\b/i.test(title)) return "executive";
@@ -43,6 +48,17 @@ export function normalize(text: string) {
 }
 
 export type DirectoryFilters = { q: string; site: string; district: string; group: string };
+
+/**
+ * Who covers a whole district and helps any school in it. Shown under a school's own staff, so a family always finds
+ * someone. Program managers who float between schools aren't a contact for any one of them.
+ */
+export function districtContacts(entries: DirectoryEntry[], district: DistrictId | null) {
+  if (!district) return [];
+  return entries.filter(
+    (entry) => entry.group !== "program-manager" && entry.sites.some((s) => s.districtwide && s.district === district),
+  );
+}
 
 export function filterDirectory(entries: DirectoryEntry[], { q, site, district, group }: DirectoryFilters) {
   const words = normalize(q).split(/\s+/).filter(Boolean);

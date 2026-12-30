@@ -1,19 +1,22 @@
 /**
  * Builds src/content/directory.json (the /directory page) from the staff spreadsheet.
  *
- *   npm run directory:import -- private/staff.csv            writes the file
- *   npm run directory:import -- private/staff.csv --dry-run  only prints the summary
+ *   npm run directory:import -- private/staff.csv                       writes the file
+ *   npm run directory:import -- private/staff.csv --dry-run             only prints the summary
+ *   npm run directory:import -- private/staff.csv --out private/x.json  writes somewhere else
  *
- * Save the spreadsheet as CSV into private/, which git ignores. Only these columns are read, under
- * any of the names in COLUMNS: name (or first and last name), job title, site(s), district, email
- * and status. Every other column is ignored. Only executive staff, program managers and
- * coordinators are kept, and only @sccsc.org email addresses, because payroll exports often hold
- * personal ones. Photos already set in directory.json are kept.
+ * Save the spreadsheet as CSV into private/, which git ignores. Only these columns are read, under any of the names in
+ * COLUMNS: name (or first and last name), job title, site(s), district, email and status. Every other column is ignored.
+ *
+ * Kept: executive staff, program managers and coordinators whose status is active or inactive. Left out: everyone
+ * terminated, and every other job title. Only @sccsc.org emails are used, because payroll exports often hold personal
+ * ones. Photos and emails already in directory.json are kept when the spreadsheet has none.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { districts, type DistrictId } from "../src/content/site";
-import { type DirectoryEntry, directoryGroups, groupForTitle, normalize } from "../src/lib/directory";
+import { siteNames } from "../src/content/site-names";
+import { type DirectoryEntry, type DirectorySite, directoryGroups, groupForTitle, normalize } from "../src/lib/directory";
 
 const OUT = path.join(__dirname, "../src/content/directory.json");
 
@@ -22,8 +25,8 @@ const COLUMNS = {
   first: ["first name", "first", "given name", "preferred name"],
   last: ["last name", "last", "family name", "surname"],
   title: ["job title", "title", "position", "role", "job"],
-  sites: ["sites", "site", "site(s)", "school", "schools", "school site", "location", "locations", "work location", "site name"],
-  district: ["district", "school district"],
+  sites: ["sites", "site", "site(s)", "school", "schools", "school site", "location", "locations", "work location", "site name", "organization (level 2)"],
+  district: ["district", "school district", "organization (level 1)"],
   email: ["work email", "email", "email address", "work email address", "e-mail"],
   status: ["status", "employment status", "worker status", "employee status"],
 };
@@ -63,15 +66,44 @@ function findDistrict(text: string): DistrictId | null {
   return match?.id ?? null;
 }
 
-/** "Last, First" becomes "First Last"; "Lee, Jr." style suffixes are left alone. */
+const SUFFIX = /^(jr|sr|i{2,3}|iv)\.?$/i;
+
+/** "DOE III III, JANE Q" becomes "Jane Doe III": first name first, without a middle initial or a doubled suffix. */
 function displayName(name: string) {
   const [last, first, ...rest] = name.split(",").map((part) => part.trim());
-  return first && rest.length === 0 && !/^(jr|sr|i{2,3}|iv)\.?$/i.test(first) ? `${first} ${last}` : name;
+  let words = (first && rest.length === 0 && !SUFFIX.test(first) ? `${first} ${last}` : name).split(/\s+/);
+  // Paychex puts the middle initial after the first name.
+  words = words.filter((word, i) => !(i > 0 && i < words.length - 1 && /^[a-z]\.?$/i.test(word)));
+  words = words.filter((word, i) => !(SUFFIX.test(word) && words.indexOf(word) !== i));
+  const shouting = words.join(" ") === words.join(" ").toUpperCase();
+  return words
+    .map((word) => (shouting && !SUFFIX.test(word) ? word.toLowerCase().replace(/(^|[-'’])\p{L}/gu, (c) => c.toUpperCase()) : word))
+    .join(" ");
+}
+
+/** "Sr Program Manager Float" becomes "Senior Program Manager, Float". */
+function displayTitle(title: string) {
+  return title.replace(/^sr\.?\s/i, "Senior ").replace(/\s+float$/i, ", Float");
+}
+
+const unnamed = new Set<string>();
+
+/** A site from the spreadsheet: "133 LEONARDO DA VINC", "101 SCUSD (Direct) ALL", or just a name. */
+function toSite(raw: string, district: DistrictId | null): DirectorySite {
+  if (/\((in)?direct\)/i.test(raw)) {
+    const name = districts.find((d) => d.id === district)?.name;
+    return name ? { name: `All ${name} schools`, district, districtwide: true } : { name: "Main office", district: null };
+  }
+  const code = raw.match(/^(\d{3})\s/)?.[1];
+  if (code && siteNames[code]) return { name: siteNames[code], district: code === "021" ? null : district };
+  if (code) unnamed.add(raw);
+  return { name: raw.replace(/^\d{3}\s+/, ""), district };
 }
 
 function main() {
   const args = process.argv.slice(2);
-  const file = args.find((arg) => !arg.startsWith("--"));
+  const out = args.includes("--out") ? path.resolve(args[args.indexOf("--out") + 1]) : OUT;
+  const file = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--out");
   if (!file || !existsSync(file)) {
     console.error("Usage: npm run directory:import -- <staff.csv> [--dry-run]");
     process.exit(1);
@@ -102,18 +134,19 @@ function main() {
   const entries = new Map<string, DirectoryEntry>();
   const leftOut = new Map<string, number>();
   const conflicts: string[] = [];
-  let inactive = 0;
+  let terminated = 0;
+  const statuses = new Map<string, number>();
   let personalEmails = 0;
 
   for (const row of rows.slice(headerAt + 1)) {
     const get = (key: keyof typeof COLUMNS) => (at[key] < 0 ? "" : (row[at[key]] ?? ""));
     const name = (at.name >= 0 ? displayName(get("name")) : `${get("first")} ${get("last")}`).replace(/\s+/g, " ").trim();
     if (!name) continue;
-    if (/\b(terminated|inactive|separated|former)\b/i.test(get("status"))) {
-      inactive++;
+    if (/\b(terminated|separated|former)\b/i.test(get("status"))) {
+      terminated++;
       continue;
     }
-    const title = get("title").replace(/\s+/g, " ");
+    const title = displayTitle(get("title").replace(/\s+/g, " "));
     const group = groupForTitle(title);
     if (!group) {
       leftOut.set(title || "(no title)", (leftOut.get(title || "(no title)") ?? 0) + 1);
@@ -128,10 +161,11 @@ function main() {
       .split(/[;\n|]|,(?=\s)/)
       .map((site) => site.trim())
       .filter(Boolean)
-      .map((site) => ({ name: site, district: findDistrict(site) ?? findDistrict(get("district")) }));
+      .map((site) => toSite(site, findDistrict(get("district")) ?? findDistrict(site)));
 
     // Without an email to tell them apart, two people with the same name would merge, so say so.
     const id = normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    statuses.set(get("status") || "no status", (statuses.get(get("status") || "no status") ?? 0) + 1);
     const existing = entries.get(id);
     if (existing) {
       if (existing.title !== title || (email && existing.email && existing.email !== email)) conflicts.push(name);
@@ -139,8 +173,8 @@ function main() {
       existing.email ??= email;
       continue;
     }
-    const photo = previous.get(id)?.photo;
-    entries.set(id, { id, name, title, group, sites, email, ...(photo ? { photo } : {}) });
+    const before = previous.get(id);
+    entries.set(id, { id, name, title, group, sites, email: email ?? before?.email ?? null, ...(before?.photo ? { photo: before.photo } : {}) });
   }
 
   const order = directoryGroups.map((group) => group.id);
@@ -153,7 +187,9 @@ function main() {
   const noSite = list.filter((e) => e.group !== "executive" && e.sites.length === 0);
   if (noSite.length) console.log(`No site listed: ${noSite.map((e) => e.name).join("; ")}`);
   if (personalEmails) console.log(`Emails left out (not @sccsc.org): ${personalEmails}`);
-  if (inactive) console.log(`No longer employed, left out: ${inactive}`);
+  console.log(`Kept by status: ${[...statuses].map(([status, count]) => `${count} ${status}`).join(", ")}`);
+  if (terminated) console.log(`Terminated, left out: ${terminated}`);
+  if (unnamed.size) console.log(`Not in site-names.ts, so the name may be cut off: ${[...unnamed].join("; ")}`);
   if (conflicts.length) console.log(`Check: listed more than once with different details, first row kept: ${[...new Set(conflicts)].join("; ")}`);
   if (leftOut.size) {
     console.log("Job titles left out:");
@@ -162,11 +198,11 @@ function main() {
 
   if (args.includes("--dry-run")) return console.log("Dry run: nothing written.");
   if (list.length === 0) {
-    console.error("Nobody matched, so directory.json was left as it was.");
+    console.error("Nobody matched, so nothing was written.");
     process.exit(1);
   }
-  writeFileSync(OUT, `${JSON.stringify(list, null, 2)}\n`);
-  console.log(`✓ Wrote ${list.length} profiles to src/content/directory.json`);
+  writeFileSync(out, `${JSON.stringify(list, null, 2)}\n`);
+  console.log(`✓ Wrote ${list.length} profiles to ${path.relative(process.cwd(), out)}`);
 }
 
 main();
