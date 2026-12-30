@@ -21,26 +21,6 @@ export type Photo = {
  * TODO(client): use the Center's own photos, with a signed media release for every child pictured.
  */
 export const v2Photos = {
-  heroLarge: {
-    src: "/photos/v2/hero-large.webp",
-    alt: "Five smiling children with backpacks, standing arm in arm outside a school",
-    position: "50% 40%",
-  },
-  heroTop: {
-    src: "/photos/v2/hero-top.webp",
-    alt: "A girl in a red sweatshirt painting at an easel",
-    position: "100% 50%",
-  },
-  heroLeft: {
-    src: "/photos/v2/hero-left.webp",
-    alt: "Children chasing a soccer ball across a school field",
-    position: "75% 50%",
-  },
-  heroRight: {
-    src: "/photos/v2/hero-right.webp",
-    alt: "A smiling girl holding an open book in a library",
-    position: "50% 25%",
-  },
   expandedLearning: {
     src: "/photos/v2/expanded-learning.webp",
     alt: "An instructor and three students building robots at a table",
@@ -62,6 +42,38 @@ export const v2Photos = {
     position: "55% 50%",
   },
 } satisfies Record<string, Photo>;
+
+/**
+ * The hero's four photo squares. Each takes turns fading through its own list, starting with the first photo. A list can
+ * be any length; a square with one photo just stays on it. Stock photos too: see the note above.
+ */
+export const v2HeroPhotos = {
+  /** The big square: friends and groups. */
+  large: [
+    { src: "/photos/v2/hero-large.webp", alt: "Five smiling children with backpacks, standing arm in arm outside a school", position: "50% 40%" },
+    { src: "/photos/v2/hero-large-2.webp", alt: "A woman reading a picture book to a circle of young children", position: "60% 40%" },
+    { src: "/photos/v2/hero-large-3.webp", alt: "Two students sitting back to back with books in front of library shelves", position: "50% 60%" },
+    { src: "/photos/v2/hero-large-4.webp", alt: "A boy with an arm around his friend in a school hallway", position: "85% 40%" },
+  ],
+  /** Top right: making art. */
+  top: [
+    { src: "/photos/v2/hero-top.webp", alt: "A girl in a red sweatshirt painting at an easel", position: "100% 50%" },
+    { src: "/photos/v2/hero-top-2.webp", alt: "A girl painting a yellow shape on a small canvas", position: "50% 50%" },
+    { src: "/photos/v2/hero-top-3.webp", alt: "A boy in a striped shirt painting at an easel", position: "35% 50%" },
+  ],
+  /** Bottom left: playing outside. */
+  left: [
+    { src: "/photos/v2/hero-left.webp", alt: "Children chasing a soccer ball across a school field", position: "75% 50%" },
+    { src: "/photos/v2/hero-left-2.webp", alt: "Children laughing as they run toward a soccer net", position: "55% 60%" },
+    { src: "/photos/v2/hero-left-3.webp", alt: "A boy and a girl racing for a soccer ball", position: "50% 60%" },
+  ],
+  /** Bottom right: reading. */
+  right: [
+    { src: "/photos/v2/hero-right.webp", alt: "A smiling girl holding an open book in a library", position: "50% 25%" },
+    { src: "/photos/v2/hero-right-2.webp", alt: "A girl reading a large book at a library table", position: "12% 50%" },
+    { src: "/photos/v2/hero-right-3.webp", alt: "A girl absorbed in a picture book", position: "30% 50%" },
+  ],
+} satisfies Record<string, Photo[]>;
 
 /**
  * In the order the partnerships began. Their logos are in src/lib/district-logos.ts.

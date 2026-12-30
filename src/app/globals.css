@@ -68,7 +68,7 @@
 @theme inline {
   /* The logo's two typefaces: Instrument Sans for reading, EB Garamond for figures and quotes. */
   --font-instrument: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-garamond-text: var(--font-garamond), Garamond, Georgia, serif;
+  --font-garamond-text: var(--font-garamond), Garamond, Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif;
 }
 @theme {
   /* v2's second color, next to the logo's red. */
@@ -77,7 +77,17 @@
   --color-accent-600: #1d4e89;
 
   /* The logo's seal being pressed into the hero, once. */
-  --animate-stamp: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.25s backwards;
+  --animate-stamp: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.7s backwards;
+  /* The hero's other squares opening from the top, one after another (--order). */
+  --animate-tile: tile 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 90ms) backwards;
+  @keyframes tile {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   @keyframes stamp {
     from {
       opacity: 0;

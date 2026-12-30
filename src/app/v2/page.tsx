@@ -4,13 +4,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { DistrictLogo } from "@/components/districts/district-logo";
 import { cx } from "@/components/ui";
+import { HeroMosaic } from "@/components/v2/hero-mosaic";
 import { V2Photo } from "@/components/v2/photo";
-import { Heart, Seal } from "@/components/v2/seal";
+import { Heart } from "@/components/v2/seal";
 import { org } from "@/content/site";
 import {
   applyUrl,
   type Photo,
   v2Districts,
+  v2HeroPhotos,
   v2Highlights,
   v2Partners,
   v2Photos,
@@ -44,7 +46,6 @@ export default function HomeV2() {
   );
 }
 
-/** A mosaic of square tiles, like seals pressed side by side. The logo's mark is one of them. */
 function Hero() {
   return (
     <section className="mx-auto grid max-w-[90rem] items-center lg:grid-cols-2">
@@ -66,22 +67,7 @@ function Hero() {
           <TextLink href="#careers">Work with us</TextLink>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-1.5 lg:py-1.5">
-        <V2Photo
-          photo={v2Photos.heroLarge}
-          eager
-          sizes="(min-width: 1024px) 33vw, 67vw"
-          className="col-span-2 row-span-2 aspect-square h-full w-full"
-        />
-        <Seal className="aspect-square w-full motion-safe:animate-stamp" />
-        <V2Photo photo={v2Photos.heroTop} eager sizes="(min-width: 1024px) 17vw, 33vw" className="aspect-square" />
-        <V2Photo photo={v2Photos.heroLeft} eager sizes="(min-width: 1024px) 17vw, 33vw" className="aspect-square" />
-        <div className="flex aspect-square flex-col justify-end bg-accent-600 p-3 text-white sm:p-5">
-          <p className="font-garamond-text text-[clamp(1.85rem,4vw,3.9rem)] leading-none tracking-tight">13,000+</p>
-          <p className="mt-1 text-xs font-medium leading-snug sm:text-base">students every school day</p>
-        </div>
-        <V2Photo photo={v2Photos.heroRight} eager sizes="(min-width: 1024px) 17vw, 33vw" className="aspect-square" />
-      </div>
+      <HeroMosaic photos={v2HeroPhotos} />
     </section>
   );
 }
@@ -229,7 +215,8 @@ function Story() {
         <div className="mx-auto grid max-w-[84rem] items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-24">
           <Heart className="w-48 sm:w-64 lg:w-full lg:max-w-md" />
           <div>
-            <h2 className={h2}>
+            {/* In the logo's serif, unlike the other headings: this is the part about where the Center comes from. */}
+            <h2 className="font-garamond-text text-[2.6rem] font-normal leading-[1.04] tracking-[-0.015em] sm:text-5xl lg:text-[4rem]">
               The mark in our logo is <span lang="zh">&#24515;</span>. It means heart.
             </h2>
             <p className="mt-7 max-w-[56ch] text-lg leading-relaxed">
