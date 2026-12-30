@@ -8,7 +8,7 @@
  * Save the spreadsheet as CSV into private/, which git ignores. Only these columns are read, under any of the names in
  * COLUMNS: name (or first and last name), job title, site(s), district, email and status. Every other column is ignored.
  *
- * Kept: executive staff, program managers and coordinators whose status is active or inactive. Left out: everyone
+ * Kept: executive staff, titled administration staff, program managers and coordinators whose status is active or inactive. Left out: everyone
  * terminated, and every other job title. Only @sccsc.org emails are used, because payroll exports often hold personal
  * ones. Photos and emails already in directory.json are kept when the spreadsheet has none.
  */
@@ -84,6 +84,13 @@ function displayName(name: string) {
 /** "Sr Program Manager Float" becomes "Senior Program Manager, Float". */
 function displayTitle(title: string) {
   return title.replace(/^sr\.?\s/i, "Senior ").replace(/\s+float$/i, ", Float");
+}
+
+/** Executives are listed by seniority; everyone else by name. */
+const SENIORITY = [/^(executive director|president|ceo|chief executive)/i, /\bdeputy\b/i, /\bchief\b|^c[fo]o$/i];
+function seniority(entry: DirectoryEntry) {
+  const rank = SENIORITY.findIndex((title) => title.test(entry.title));
+  return entry.group !== "executive" || rank < 0 ? SENIORITY.length : rank;
 }
 
 const unnamed = new Set<string>();
@@ -178,7 +185,7 @@ function main() {
   }
 
   const order = directoryGroups.map((group) => group.id);
-  const list = [...entries.values()].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || a.name.localeCompare(b.name));
+  const list = [...entries.values()].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group) || seniority(a) - seniority(b) || a.name.localeCompare(b.name));
 
   for (const group of directoryGroups) console.log(`${group.label}: ${list.filter((e) => e.group === group.id).length}`);
   console.log(`Sites: ${new Set(list.flatMap((e) => e.sites.map((s) => s.name))).size}`);

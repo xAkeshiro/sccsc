@@ -3,6 +3,7 @@ import type { DistrictId } from "@/content/site";
 /** Who gets a profile, in the order the page lists them. Everyone else on the staff list is left out by the importer. */
 export const directoryGroups = [
   { id: "executive", label: "Executive staff" },
+  { id: "administration", label: "Administration" },
   { id: "coordinator", label: "Coordinators" },
   { id: "program-manager", label: "Program managers" },
 ] as const;
@@ -35,6 +36,8 @@ export function groupForTitle(title: string): DirectoryGroup | null {
   if (/\bprogram\s+manager\b/i.test(title)) return "program-manager";
   if (/\bcoordinator\b/i.test(title)) return "coordinator";
   if (/\b(chief|director|president|c[efo]o)\b/i.test(title)) return "executive";
+  // Someone whose title is only "Administration" is left out until the spreadsheet says what they do.
+  if (/\b(fiscal\s+manager|receptionist)\b/i.test(title)) return "administration";
   return null;
 }
 
