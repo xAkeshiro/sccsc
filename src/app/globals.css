@@ -64,6 +64,54 @@
   }
 }
 
+/* v2 (/v2, /directory). Inline, because these use variables set further down the page than <html>: the fonts on v2's
+   wrapper, and each animation's --order or --at on the element itself. */
+@theme inline {
+  /* The logo's two typefaces: Instrument Sans for reading, EB Garamond for figures and quotes. */
+  --font-instrument: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-garamond-text: var(--font-garamond), Garamond, Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif;
+
+  /* The hero's words rising into place, one after another (--order), and the lines under them (--at). */
+  --animate-word: word 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 75ms) backwards;
+  @keyframes word {
+    from {
+      transform: translateY(125%) rotate(6deg);
+    }
+  }
+  --animate-rise-in: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--at, 0s) backwards;
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+  /* The hero's other squares opening from the top, one after another (--order). */
+  --animate-tile: tile 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 90ms) backwards;
+  @keyframes tile {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+@theme {
+  /* v2's second color, next to the logo's red. */
+  --color-accent-50: #e8eff8;
+  --color-accent-200: #b9d0ec;
+  --color-accent-600: #1d4e89;
+
+  /* The logo's seal being pressed into the hero, once. */
+  --animate-stamp: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.7s backwards;
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.35) rotate(-5deg);
+    }
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -91,4 +139,63 @@
 }
 @utility field-label {
   @apply mb-1.5 block text-sm font-semibold text-ink-900;
+}
+
+/* v2: parts of the page coming in as they're scrolled to. See components/v2/scroll-reveal.tsx. */
+@media screen {
+  [data-reveal="up"],
+  [data-reveal="ruled"] > *,
+  [data-reveal="ruled"] > [data-rule] {
+    --reveal-delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-reveal="up"][data-reveal-state="shown"],
+  [data-reveal="ruled"][data-reveal-state="shown"] > * {
+    transition:
+      opacity 0.7s ease-out var(--reveal-delay),
+      translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay),
+      scale 0.8s cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay);
+  }
+  [data-reveal="up"][data-reveal-state="waiting"],
+  [data-reveal="ruled"][data-reveal-state="waiting"] > :not([data-rule]) {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+  [data-reveal="ruled"][data-reveal-state="waiting"] > [data-rule] {
+    scale: 0 1;
+  }
+
+  [data-reveal="photo"][data-reveal-state="waiting"] {
+    clip-path: inset(0 0 100% 0);
+  }
+  [data-reveal="photo"][data-reveal-state="waiting"] img {
+    scale: 1.15;
+  }
+  [data-reveal="photo"][data-reveal-state="shown"] {
+    clip-path: inset(0);
+    transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 150ms);
+  }
+
+  [data-reveal="words"][data-reveal-state="waiting"] [data-word] {
+    opacity: 0.12;
+  }
+  [data-reveal="words"][data-reveal-state="shown"] [data-word] {
+    transition: opacity 0.5s ease-out calc(var(--i, 0) * 55ms);
+  }
+
+  /* A brush stroke: down, or across for the long one. */
+  [data-reveal="strokes"] path {
+    clip-path: inset(-5%) fill-box;
+  }
+  [data-reveal="strokes"][data-reveal-state="waiting"] path {
+    clip-path: inset(-5% -5% 105% -5%) fill-box;
+  }
+  [data-reveal="strokes"][data-reveal-state="waiting"] path[data-across] {
+    clip-path: inset(-5% 105% -5% -5%) fill-box;
+  }
+  [data-reveal="strokes"][data-reveal-state="shown"] path {
+    transition: clip-path 0.45s cubic-bezier(0.5, 0, 0.3, 1) calc(var(--i, 0) * 330ms + 200ms);
+  }
+  [data-reveal="strokes"][data-reveal-state="shown"] path[data-across] {
+    transition-duration: 0.75s;
+  }
 }

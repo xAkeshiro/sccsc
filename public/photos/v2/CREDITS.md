@@ -1,0 +1,25 @@
+# Temporary stock photos
+
+These are placeholders from Pexels, used under the [Pexels License](https://www.pexels.com/license/) (free to use, credit not required). The people in them are models, not the Center's students, staff or volunteers.
+
+Their colors are boosted a little from the originals, and some are cropped.
+
+| File | Pexels photo |
+|---|---|
+| `hero-large.webp` | https://www.pexels.com/photo/8457822/ |
+| `hero-top.webp` | https://www.pexels.com/photo/8382268/ |
+| `hero-left.webp` | https://www.pexels.com/photo/8927014/ |
+| `hero-right.webp` | https://www.pexels.com/photo/17120882/ |
+| `expanded-learning.webp` | https://www.pexels.com/photo/7869085/ |
+| `youth-workforce.webp` | https://www.pexels.com/photo/8199761/ |
+| `experience-corps.webp` | https://www.pexels.com/photo/6248428/ |
+| `careers.webp` | https://www.pexels.com/photo/8363087/ |
+| `hero-large-2.webp` | https://www.pexels.com/photo/8613089/ |
+| `hero-large-3.webp` | https://www.pexels.com/photo/8500306/ |
+| `hero-large-4.webp` | https://www.pexels.com/photo/8456137/ |
+| `hero-top-2.webp` | https://www.pexels.com/photo/33857939/ |
+| `hero-top-3.webp` | https://www.pexels.com/photo/8382271/ |
+| `hero-left-2.webp` | https://www.pexels.com/photo/8927011/ |
+| `hero-left-3.webp` | https://www.pexels.com/photo/8927017/ |
+| `hero-right-2.webp` | https://www.pexels.com/photo/8500625/ |
+| `hero-right-3.webp` | https://www.pexels.com/photo/10638224/ |
