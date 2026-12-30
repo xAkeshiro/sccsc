@@ -165,7 +165,8 @@ function main() {
     if (name in corrections) corrected.add(name);
     if (corrections[name] === null) continue;
     const title = corrections[name] ?? displayTitle(get("title").replace(/\s+/g, " "));
-    const group = groupForTitle(title);
+    // Anyone given a title in the corrections is meant to be listed, whatever it is.
+    const group = groupForTitle(title) ?? (corrections[name] ? "administration" : null);
     if (!group) {
       leftOut.set(title || "(no title)", (leftOut.get(title || "(no title)") ?? 0) + 1);
       continue;
