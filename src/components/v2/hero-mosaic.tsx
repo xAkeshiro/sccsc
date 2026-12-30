@@ -57,8 +57,8 @@ const FACT_CELLS: Box[] = [
 /** Facts that are up together never share a color. */
 const FACT_COLORS = ["bg-sun-400", "bg-accent-600 text-white", "bg-sun-400", "bg-accent-600 text-white", "bg-accent-600 text-white"];
 
-/** The tiles move on one beat, a photo changes on the next, and so on. */
-const BEAT_MS = 1500;
+/** From one arrangement to the next: a second of moving, then time to look. */
+const STEP_MS = 2800;
 
 const GAP = "6px";
 function place([column, row, width, height]: Box): CSSProperties {
@@ -100,7 +100,7 @@ export function HeroMosaic({
     playing: { now: 0, before: 0 },
     reading: { now: 0, before: 0 },
   }));
-  const beat = useRef(0);
+  const at = useRef(0);
   const current = useRef(shown);
   const loaded = useRef(new Set<string>());
   const mosaic = useRef<HTMLDivElement>(null);
@@ -115,19 +115,24 @@ export function HeroMosaic({
 
     const timer = setInterval(() => {
       if (!visible || document.hidden) return;
-      const now = ++beat.current;
-      // The first beat is left empty, for the hero's entrance to finish.
-      if (now % 2 === 0) return setStep((now / 2) % LAYOUTS.length);
+      const from = LAYOUTS[at.current];
+      at.current = (at.current + 1) % LAYOUTS.length;
+      const to = LAYOUTS[at.current];
+      setStep(at.current);
 
-      const tile = PHOTO_TILES[((now - 1) / 2) % PHOTO_TILES.length];
-      const showing = current.current[tile].now;
-      const next = (showing + 1) % photos[tile].length;
-      // Never fade to a photo that hasn't arrived; this tile just tries again on its next turn.
-      const src = photos[tile][next].src;
-      if (now === 1 || next === showing || !src || !loaded.current.has(src)) return;
-      current.current = { ...current.current, [tile]: { now: next, before: showing } };
-      setShown(current.current);
-    }, BEAT_MS);
+      // Each tile that changes shape fades to its next photo as it goes.
+      const next = { ...current.current };
+      for (const tile of PHOTO_TILES) {
+        const reshaped = from[tile][2] !== to[tile][2] || from[tile][3] !== to[tile][3];
+        const { now } = next[tile];
+        const photo = (now + 1) % photos[tile].length;
+        // Never fade to a photo that hasn't arrived; this tile keeps the one it has until its next change of shape.
+        const src = photos[tile][photo].src;
+        if (reshaped && photo !== now && src && loaded.current.has(src)) next[tile] = { now: photo, before: now };
+      }
+      current.current = next;
+      setShown(next);
+    }, STEP_MS);
     return () => {
       clearInterval(timer);
       observer.disconnect();
@@ -170,8 +175,9 @@ export function HeroMosaic({
                   style={{ objectPosition: photo.position }}
                   className={cx(
                     "object-cover",
-                    // The new photo fades in over the old one, which stays put underneath until it's covered.
-                    i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] duration-[1000ms,2200ms] ease-out",
+                    // The new photo fades in over the old one, which stays put underneath until it's covered. It takes the same
+                    // second as the tile's change of shape.
+                    i === now && "z-20 scale-100 opacity-100 transition-[opacity,scale] duration-[1000ms,1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]",
                     i !== now && i === before && "z-10 scale-100 opacity-100",
                     i !== now && i !== before && "scale-110 opacity-0",
                   )}
