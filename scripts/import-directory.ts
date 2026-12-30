@@ -11,6 +11,9 @@
  * Kept: executive staff, titled administration staff, program managers and coordinators whose status is active or inactive. Left out: everyone
  * terminated, and every other job title. Only @sccsc.org emails are used, because payroll exports often hold personal
  * ones. Photos and emails already in directory.json are kept when the spreadsheet has none.
+ *
+ * Corrections go in private/directory-corrections.json, by the name shown on the page: a new job title, or null to leave
+ * someone out, e.g. { "Jane Doe": "HR Director", "John Roe": null }. They're applied over the spreadsheet every time.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -19,6 +22,7 @@ import { siteNames } from "../src/content/site-names";
 import { type DirectoryEntry, type DirectorySite, directoryGroups, groupForTitle, normalize } from "../src/lib/directory";
 
 const OUT = path.join(__dirname, "../src/content/directory.json");
+const CORRECTIONS = path.join(__dirname, "../private/directory-corrections.json");
 
 const COLUMNS = {
   name: ["name", "full name", "employee name", "employee", "staff name", "worker name"],
@@ -138,6 +142,8 @@ function main() {
   }
 
   const previous = new Map((JSON.parse(readFileSync(OUT, "utf8")) as DirectoryEntry[]).map((entry) => [entry.id, entry]));
+  const corrections: Record<string, string | null> = existsSync(CORRECTIONS) ? JSON.parse(readFileSync(CORRECTIONS, "utf8")) : {};
+  const corrected = new Set<string>();
   const entries = new Map<string, DirectoryEntry>();
   const leftOut = new Map<string, number>();
   const conflicts: string[] = [];
@@ -153,7 +159,9 @@ function main() {
       terminated++;
       continue;
     }
-    const title = displayTitle(get("title").replace(/\s+/g, " "));
+    if (name in corrections) corrected.add(name);
+    if (corrections[name] === null) continue;
+    const title = corrections[name] ?? displayTitle(get("title").replace(/\s+/g, " "));
     const group = groupForTitle(title);
     if (!group) {
       leftOut.set(title || "(no title)", (leftOut.get(title || "(no title)") ?? 0) + 1);
@@ -196,6 +204,9 @@ function main() {
   if (personalEmails) console.log(`Emails left out (not @sccsc.org): ${personalEmails}`);
   console.log(`Kept by status: ${[...statuses].map(([status, count]) => `${count} ${status}`).join(", ")}`);
   if (terminated) console.log(`Terminated, left out: ${terminated}`);
+  if (corrected.size) console.log(`Corrections applied: ${corrected.size}`);
+  const unmatched = Object.keys(corrections).filter((name) => !corrected.has(name));
+  if (unmatched.length) console.log(`Corrections that match nobody, so check the name: ${unmatched.join("; ")}`);
   if (unnamed.size) console.log(`Not in site-names.ts, so the name may be cut off: ${[...unnamed].join("; ")}`);
   if (conflicts.length) console.log(`Check: listed more than once with different details, first row kept: ${[...new Set(conflicts)].join("; ")}`);
   if (leftOut.size) {

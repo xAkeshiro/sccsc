@@ -37,7 +37,7 @@ export function groupForTitle(title: string): DirectoryGroup | null {
   if (/\bcoordinator\b/i.test(title)) return "coordinator";
   if (/\b(chief|director|president|c[efo]o)\b/i.test(title)) return "executive";
   // Someone whose title is only "Administration" is left out until the spreadsheet says what they do.
-  if (/\b(fiscal\s+manager|receptionist)\b/i.test(title)) return "administration";
+  if (/\bfiscal\b.*\bmanager\b|\breceptionist\b|\brecruitment\s+specialist\b/i.test(title)) return "administration";
   return null;
 }
 
