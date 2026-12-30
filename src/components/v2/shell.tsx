@@ -24,10 +24,10 @@ function navFor(home: "/" | "/v2") {
 export function V2Shell({ home, children }: { home: "/" | "/v2"; children: ReactNode }) {
   const nav = navFor(home);
   return (
-    <div className={`${garamond.variable} ${instrument.variable} flex min-h-dvh flex-col bg-white font-instrument text-charcoal [&_:focus-visible]:outline-accent-600`}>
+    <div className={`${garamond.variable} ${instrument.variable} flex min-h-dvh flex-col bg-white font-instrument text-ink-900`}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent-600 focus:px-4 focus:py-3 focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-brand-600 focus:px-4 focus:py-3 focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
@@ -41,14 +41,14 @@ export function V2Shell({ home, children }: { home: "/" | "/v2"; children: React
               <Link
                 key={item.label}
                 href={item.href}
-                className="font-medium text-charcoal decoration-accent-600 decoration-2 underline-offset-8 hover:underline"
+                className="font-medium text-ink-900 decoration-brand-600 decoration-2 underline-offset-8 hover:underline"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/donate" className="bg-accent-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-accent-700">
+            <Link href="/donate" className="bg-brand-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-700">
               Donate
             </Link>
             <V2MobileNav items={nav} />
@@ -58,18 +58,18 @@ export function V2Shell({ home, children }: { home: "/" | "/v2"; children: React
       <main id="main" className="flex-1">
         {children}
       </main>
-      <footer className="bg-accent-50">
+      <footer className="bg-ink-900 text-white">
         <div className="mx-auto grid max-w-[90rem] gap-12 px-5 py-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:px-12">
           <div>
             <Image
-              src="/brand/sccsc-logo-2026.png"
+              src="/brand/sccsc-logo-2026-on-dark.png"
               alt={`${org.shortName}, ${org.name}`}
               width={1200}
               height={318}
               sizes="240px"
-              className="h-16 w-auto"
+              className="h-14 w-auto"
             />
-            <p className="mt-6 max-w-xs leading-relaxed text-charcoal-soft">
+            <p className="mt-6 max-w-xs leading-relaxed text-ink-300">
               A nonprofit serving Sacramento’s students, families and communities since {org.founded}.
             </p>
           </div>
@@ -117,7 +117,7 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
   return (
     <div>
       <h2 className="font-instrument text-xl font-medium">{title}</h2>
-      <div className="mt-4 flex flex-col items-start gap-3 leading-relaxed text-charcoal-soft">{children}</div>
+      <div className="mt-4 flex flex-col items-start gap-3 leading-relaxed text-ink-300">{children}</div>
     </div>
   );
 }

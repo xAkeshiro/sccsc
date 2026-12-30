@@ -7,7 +7,7 @@ export function V2Photo({ photo, sizes, eager, className }: { photo: Photo; size
   if (!photo.src) {
     return (
       <div role="img" aria-label={`Photo to come: ${photo.alt}`} className={cx("relative bg-ink-100", className)}>
-        <span className="absolute inset-x-3 bottom-3 text-xs text-charcoal-soft">{photo.alt}</span>
+        <span className="absolute inset-x-3 bottom-3 text-xs text-ink-700">{photo.alt}</span>
       </div>
     );
   }

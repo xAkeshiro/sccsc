@@ -17,11 +17,11 @@ export function Heart({ className }: { className?: string }) {
   );
 }
 
-/** The whole seal, in v2's accent color rather than the logo's red. Decorative. */
+/** The whole seal. Decorative; the logo next to it already names the Center. */
 export function Seal({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden className={className}>
-      <rect width="100" height="100" className="fill-accent-600" />
+      <rect width="100" height="100" className="fill-brand-600" />
       <rect x="7" y="7" width="86" height="86" className="fill-none stroke-white" strokeWidth="1" />
       <path d={HEART} className="fill-white" />
     </svg>

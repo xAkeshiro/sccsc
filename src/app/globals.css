@@ -71,13 +71,10 @@
   --font-garamond-text: var(--font-garamond), Garamond, Georgia, serif;
 }
 @theme {
-  /* v2's accent, for buttons, links and color fields. Red stays in the logo only. */
+  /* v2's second color, next to the logo's red. */
   --color-accent-50: #e8eff8;
+  --color-accent-200: #b9d0ec;
   --color-accent-600: #1d4e89;
-  --color-accent-700: #163c6b;
-  /* The logo's gray, and a lighter one for secondary text. */
-  --color-charcoal: #333333;
-  --color-charcoal-soft: #5c5c5c;
 
   /* The logo's seal being pressed into the hero, once. */
   --animate-stamp: stamp 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 0.25s backwards;

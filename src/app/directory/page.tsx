@@ -22,7 +22,7 @@ export default async function DirectoryPage({ searchParams }: PageProps<"/direct
     <V2Shell home="/">
       <div className="mx-auto w-full max-w-[90rem] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
         <h1 className="font-instrument text-[clamp(2.75rem,6vw,4.25rem)] font-medium leading-none tracking-[-0.04em]">Staff directory</h1>
-        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-charcoal-soft">
+        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink-700">
           Choose a school to see the coordinator and program manager who run the program there.
         </p>
         <DirectoryBrowser

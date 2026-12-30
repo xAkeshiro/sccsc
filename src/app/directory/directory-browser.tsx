@@ -7,7 +7,7 @@ import { cx } from "@/components/ui";
 import { districts, org } from "@/content/site";
 import { type DirectoryEntry, type DirectoryFilters, directoryGroups, filterDirectory } from "@/lib/directory";
 
-const control = "h-14 w-full border border-charcoal-soft bg-white px-4 text-base text-charcoal";
+const control = "h-14 w-full border border-ink-500 bg-white px-4 text-base text-ink-900";
 const none: DirectoryFilters = { q: "", site: "", district: "", group: "" };
 
 export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry[]; initial: DirectoryFilters }) {
@@ -50,7 +50,7 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
       <form
         role="search"
         onSubmit={(event) => event.preventDefault()}
-        className="mt-10 grid gap-5 bg-sun-100 p-5 sm:grid-cols-2 sm:p-7 lg:grid-cols-[1fr_1.4fr_1fr_1.4fr]"
+        className="mt-10 grid gap-5 bg-accent-50 p-5 sm:grid-cols-2 sm:p-7 lg:grid-cols-[1fr_1.4fr_1fr_1.4fr]"
       >
         <Field label="District">
           <select
@@ -92,20 +92,20 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
         </Field>
         <Field label="Search">
           <span className="relative block">
-            <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-charcoal-soft" />
+            <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-500" />
             <input
               type="search"
               value={filters.q}
               onChange={(event) => update({ q: event.target.value })}
               placeholder="School, name or job title"
-              className={cx(control, "pl-12 placeholder:text-charcoal-soft")}
+              className={cx(control, "pl-12 placeholder:text-ink-500")}
             />
           </span>
         </Field>
       </form>
 
       <div className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <p role="status" className="text-lg text-charcoal-soft">
+        <p role="status" className="text-lg text-ink-700">
           {results.length === 1 ? "1 person" : `${results.length} people`}
           {filters.site && ` at ${filters.site}`}
         </p>
@@ -113,7 +113,7 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
           <button
             type="button"
             onClick={() => update(none)}
-            className="font-semibold text-accent-600 underline underline-offset-4 hover:text-accent-700"
+            className="font-semibold text-brand-600 underline underline-offset-4 hover:text-brand-700"
           >
             Clear filters
           </button>
@@ -121,9 +121,9 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
       </div>
 
       {results.length === 0 && (
-        <p className="mt-8 max-w-[52ch] border-t border-ink-100 pt-8 text-lg leading-relaxed text-charcoal-soft">
+        <p className="mt-8 max-w-[52ch] border-t border-ink-100 pt-8 text-lg leading-relaxed text-ink-700">
           Nobody matches those filters. Try just the school’s name, or call us at{" "}
-          <a href={org.phoneHref} className="font-semibold text-accent-600 underline underline-offset-4">
+          <a href={org.phoneHref} className="font-semibold text-brand-600 underline underline-offset-4">
             {org.phone}
           </a>{" "}
           and we’ll connect you.
@@ -135,7 +135,7 @@ export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry
         if (people.length === 0) return null;
         return (
           <section key={group.id} aria-labelledby={`group-${group.id}`} className="mt-12">
-            <h2 id={`group-${group.id}`} className="border-t-2 border-charcoal pt-5 font-instrument text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
+            <h2 id={`group-${group.id}`} className="border-t-2 border-ink-900 pt-5 font-instrument text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               {group.label}
             </h2>
             <ul className="mt-7 grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
@@ -176,14 +176,14 @@ function Profile({ entry, onSite }: { entry: DirectoryEntry; onSite: (site: stri
       {entry.photo ? (
         <Image src={entry.photo} alt="" width={192} height={192} className="size-24 shrink-0 object-cover" />
       ) : (
-        // Like the logo's seal: a solid square with a thin white line just inside the edge.
-        <span aria-hidden className="size-24 shrink-0 bg-accent-600 p-1.5 text-white">
+        // Like the logo's seal: a red square with a thin white line just inside the edge.
+        <span aria-hidden className="size-24 shrink-0 bg-brand-600 p-1.5 text-white">
           <span className="grid size-full place-items-center border border-white/80 font-garamond-text text-4xl leading-none">{initials(entry.name)}</span>
         </span>
       )}
       <div className="min-w-0">
         <h3 className="font-instrument text-xl font-medium leading-tight tracking-[-0.01em]">{entry.name}</h3>
-        <p className="mt-1 text-charcoal-soft">{entry.title}</p>
+        <p className="mt-1 text-ink-700">{entry.title}</p>
         {sites.length > 0 && (
           <ul aria-label="Schools and sites" className="mt-3 space-y-1">
             {sites.map((site) => (
@@ -191,7 +191,7 @@ function Profile({ entry, onSite }: { entry: DirectoryEntry; onSite: (site: stri
                 <button
                   type="button"
                   onClick={() => onSite(site.name)}
-                  className="text-left underline decoration-ink-300 underline-offset-4 hover:text-accent-600 hover:decoration-accent-600"
+                  className="text-left underline decoration-ink-300 underline-offset-4 hover:text-brand-600 hover:decoration-brand-600"
                 >
                   {site.name}
                 </button>
@@ -200,12 +200,12 @@ function Profile({ entry, onSite }: { entry: DirectoryEntry; onSite: (site: stri
           </ul>
         )}
         {hidden > 0 && (
-          <button type="button" onClick={() => setExpanded(true)} className="mt-1 font-semibold text-accent-600 hover:underline">
+          <button type="button" onClick={() => setExpanded(true)} className="mt-1 font-semibold text-brand-600 hover:underline">
             Show {hidden} more
           </button>
         )}
         {entry.email && (
-          <a href={`mailto:${entry.email}`} className="mt-3 block break-words font-semibold text-accent-600 underline-offset-4 hover:underline">
+          <a href={`mailto:${entry.email}`} className="mt-3 block break-words font-semibold text-brand-600 underline-offset-4 hover:underline">
             {entry.email}
           </a>
         )}
