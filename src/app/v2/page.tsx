@@ -62,13 +62,10 @@ function Hero() {
         <h1 aria-label={headline.join(" ")} className="max-w-[12ch] font-instrument text-[clamp(2.75rem,8.5vw,5rem)] font-medium leading-none tracking-[-0.04em] lg:text-[clamp(3.5rem,5.4vw,5.1rem)]">
           {headline.map((word, i) => (
             <Fragment key={word}>
-              {/* "bell" also rings once, after the words have landed. */}
-              <span className={cx("inline-block", word === "bell" && "origin-top motion-safe:animate-ring")}>
-                {/* Each word rises from behind its own edge, clipped a little outside it so tall and low letters show. */}
-                <span className="inline-block [clip-path:inset(-0.15em_-0.08em)]">
-                  <span style={{ "--order": i } as CSSProperties} className="inline-block motion-safe:animate-word">
-                    {word}
-                  </span>
+              {/* Each word rises from behind its own edge, clipped a little outside it so tall and low letters show. */}
+              <span className="inline-block [clip-path:inset(-0.15em_-0.08em)]">
+                <span style={{ "--order": i } as CSSProperties} className="inline-block motion-safe:animate-word">
+                  {word}
                 </span>
               </span>{" "}
             </Fragment>
