@@ -19,19 +19,10 @@ export default async function DirectoryPage({ searchParams }: PageProps<"/direct
   const param = (key: string) => (typeof params[key] === "string" ? params[key] : "");
 
   return (
-    <V2Shell
-      home="/"
-      banner={
-        directoryReady ? null : (
-          <p className="bg-sun-400 px-4 py-2 text-center text-sm font-medium text-ink-900">
-            Preview. Anyone with the last name “Sample” is made up, and so are their schools.
-          </p>
-        )
-      }
-    >
+    <V2Shell home="/">
       <div className="mx-auto w-full max-w-[90rem] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-        <h1 className="font-seal text-5xl font-medium leading-none tracking-[-0.02em] sm:text-6xl lg:text-7xl">Staff directory</h1>
-        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink-700">
+        <h1 className="font-instrument text-[clamp(2.75rem,6vw,4.25rem)] font-medium leading-none tracking-[-0.04em]">Staff directory</h1>
+        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-charcoal-soft">
           Choose a school to see the coordinator and program manager who run the program there.
         </p>
         <DirectoryBrowser

@@ -1,0 +1,185 @@
+/*
+ * The district logos' motion, from the Program Manager onboarding video. The easings are that video's:
+ *   out     cubic-bezier(0.2, 0.8, 0.2, 1)    pieces arriving
+ *   inout   cubic-bezier(0.65, 0, 0.35, 1)    wipes, and a pop settling
+ *   easeOut cubic-bezier(0, 0, 0.58, 1)       fades
+ * Each piece gets its start (--at), its length (--for), how far it slides (--by), how far it turns (--turn) and the
+ * size it overshoots to (--peak) from src/lib/district-logos.ts. Distances are in the picture's own units.
+ */
+
+.rise,
+.fromLeft,
+.fromRight,
+.pop,
+.spinPop,
+.growX {
+  transform-box: view-box;
+  animation-delay: var(--at);
+  animation-fill-mode: both;
+}
+
+/* Sliding in: the fade is over in 0.45s at most, the move takes the piece's whole time. */
+.rise {
+  animation-name: fade, rise;
+  animation-duration: min(var(--for), 0.45s), var(--for);
+  animation-timing-function: cubic-bezier(0, 0, 0.58, 1), cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fromLeft {
+  animation-name: fade, from-left;
+  animation-duration: min(var(--for), 0.45s), var(--for);
+  animation-timing-function: cubic-bezier(0, 0, 0.58, 1), cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fromRight {
+  animation-name: fade, from-right;
+  animation-duration: min(var(--for), 0.45s), var(--for);
+  animation-timing-function: cubic-bezier(0, 0, 0.58, 1), cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A pop: up to its peak in the first 60%, back to full size in the rest. The turn runs the whole time. */
+.pop,
+.spinPop {
+  animation-name: fade, pop;
+  animation-duration: 0.12s, var(--for);
+  animation-timing-function: linear, linear;
+}
+.spinPop {
+  animation-name: fade, spin-pop;
+}
+
+.growX {
+  animation-name: grow-x;
+  animation-duration: var(--for);
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* A wipe: a white block inside the piece's mask slides across, a soft edge running ahead of it. */
+.wipeRight,
+.wipeDown {
+  transform-box: view-box;
+  animation-duration: var(--for);
+  animation-delay: var(--at);
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-fill-mode: both;
+}
+.wipeRight {
+  animation-name: wipe-right;
+}
+.wipeDown {
+  animation-name: wipe-down;
+}
+
+/* The finished picture, shown once everything has settled. */
+.whole {
+  animation: show 0.01s linear var(--at) both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(var(--by));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes from-left {
+  from {
+    transform: translateX(calc(var(--by) * -1));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes from-right {
+  from {
+    transform: translateX(var(--by));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  60% {
+    transform: scale(var(--peak));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes spin-pop {
+  0% {
+    transform: rotate(var(--turn)) scale(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  60% {
+    transform: rotate(calc(var(--turn) * 0.12)) scale(var(--peak));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes wipe-right {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(calc(var(--span) + 4px));
+  }
+}
+@keyframes wipe-down {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(calc(var(--span) + 4px));
+  }
+}
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fromLeft,
+  .fromRight,
+  .pop,
+  .spinPop,
+  .growX,
+  .wipeRight,
+  .wipeDown,
+  .whole {
+    animation: none;
+  }
+  .wipeRight {
+    transform: translateX(calc(var(--span) + 4px));
+  }
+  .wipeDown {
+    transform: translateY(calc(var(--span) + 4px));
+  }
+}

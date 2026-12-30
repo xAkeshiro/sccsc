@@ -21,7 +21,7 @@ export function V2MobileNav({ items }: { items: { href: string; label: string }[
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="v2-mobile-menu"
-        className="grid size-12 place-items-center text-ink-900"
+        className="grid size-12 place-items-center text-charcoal"
       >
         {open ? <X className="size-6" /> : <Menu className="size-6" />}
         <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -37,7 +37,7 @@ export function V2MobileNav({ items }: { items: { href: string; label: string }[
               key={item.label}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="border-b border-ink-100 py-4 font-seal text-2xl last:border-0"
+              className="border-b border-ink-100 py-4 font-instrument text-2xl last:border-0"
             >
               {item.label}
             </Link>

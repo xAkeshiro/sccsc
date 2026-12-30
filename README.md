@@ -6,7 +6,7 @@ A redesign of [sccsc.org](https://sccsc.org) for the Sacramento Chinese Communit
 
 **The staff site (`/staff`)** is a separate app: the break tracker, the attendance dashboard (`/staff/attendance`) and the staff portal, from [xAkeshiro/sccsc-breaks](https://github.com/xAkeshiro/sccsc-breaks) on its own Vercel project (`sccsc-staff`). `next.config.ts` hands every request under `/staff` to it (a rewrite before this site's own pages and files, Next.js "multi-zones"); that app serves everything under `/staff` itself. `STAFF_APP_URL` points it elsewhere (a preview, or `http://localhost:3300` locally); it defaults to `https://sccsc-staff.vercel.app`. `/staff` is kept out of search.
 
-**The v2 redesign, in review (`/v2`):** a new home page built around the logo: its red seal with a thin white line inside the edge, the character 心 ("heart"), and Garamond headings to match its lettering. It's hidden from search, and the live home page stays at `/` until v2 is approved. Copy, districts and partners are in `src/content/v2.ts`. **The photos are temporary stock photos** (`public/photos/v2/`, credits in `CREDITS.md` there). To replace one, add the new file to that folder, then update its `src`, `alt` and `position` in `v2Photos`.
+**The v2 redesign, in review (`/v2`):** a new home page built around the logo (`public/brand/sccsc-logo-2026.png`): its seal with a thin white line inside the edge, the character 心 ("heart"), its two typefaces (Instrument Sans for reading, EB Garamond for figures and quotes) and its gray, #333333. Red stays in the logo; the accent is blue, set by `--color-accent-*` in `src/app/globals.css`. It's hidden from search, and the live home page stays at `/` until v2 is approved. Copy, districts and partners are in `src/content/v2.ts`. The districts' animated logos are copied from the sccsc-training repo: cut lines and timings in `src/lib/district-logos.ts`, drawn by `src/components/districts/`. **The photos are temporary stock photos** (`public/photos/v2/`, credits in `CREDITS.md` there). To replace one, add the new file to that folder, then update its `src`, `alt` and `position` in `v2Photos`.
 
 **Staff directory (`/directory`):** profiles for executive staff, program managers and coordinators, searchable by school, district, role or name. See [Staff directory](#staff-directory).
 
@@ -157,6 +157,7 @@ The site is the **source of truth** for job postings. Other job boards copy from
 - [ ] Confirm the summer and early-learning program copy (`src/content/site.ts`)
 - [ ] Staff spreadsheet imported into `/directory`
 - [ ] v2: confirm the partner list, swap in our own photos, and get a vector logo for the seal (`src/components/v2/seal.tsx`)
+- [ ] v2: each district's OK to show its logo, and larger SCUSD, Natomas and Twin Rivers logo pictures (`public/brand/districts/`)
 - [ ] Per-school program list for the Families page (95+ sites)
 - [ ] Office hours and a general contact form
 - [ ] Leadership and board, and history milestones (About page)

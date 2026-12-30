@@ -63,7 +63,10 @@ export const v2Photos = {
   },
 } satisfies Record<string, Photo>;
 
-/** In the order the partnerships began. */
+/**
+ * In the order the partnerships began. Their logos are in src/lib/district-logos.ts.
+ * TODO(client): get each district's OK to show its logo.
+ */
 export const v2Districts: {
   id: DistrictId;
   since: string;
