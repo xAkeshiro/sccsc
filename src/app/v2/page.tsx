@@ -153,7 +153,7 @@ function Partners() {
           ))}
           <li className="flex flex-col items-start justify-between gap-6 bg-accent-600 p-7 text-white">
             <h3 className="font-instrument text-xl font-medium leading-snug tracking-[-0.01em]">Your school or organization</h3>
-            <TextLink href="/contact-us" tone="white">
+            <TextLink href="/v2/contact#message" tone="white">
               Talk to us about partnering
             </TextLink>
           </li>

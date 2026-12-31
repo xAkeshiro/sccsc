@@ -12,6 +12,7 @@ import {
   directoryGroups,
   filterDirectory,
   initials,
+  sitesByDistrict,
 } from "@/lib/directory";
 
 const control = "h-14 w-full border border-ink-500 bg-white px-4 text-base text-ink-900";
@@ -19,15 +20,7 @@ const none: DirectoryFilters = { q: "", site: "", district: "", group: "" };
 
 export function DirectoryBrowser({ entries, initial }: { entries: DirectoryEntry[]; initial: DirectoryFilters }) {
   /** Every site someone is assigned to, grouped by district for the menu. */
-  const siteGroups = useMemo(() => {
-    const sites = new Map(
-      entries.flatMap((entry) => entry.sites.filter((site) => !site.districtwide).map((site) => [site.name, site] as const)),
-    );
-    const sorted = [...sites.values()].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
-    return [...districts.map((d) => ({ id: d.id as string | null, label: d.name })), { id: null, label: "Other programs and offices" }]
-      .map((group) => ({ ...group, sites: sorted.filter((site) => site.district === group.id) }))
-      .filter((group) => group.sites.length > 0);
-  }, [entries]);
+  const siteGroups = useMemo(() => sitesByDistrict(entries), [entries]);
 
   // Ignore filters in the address that don't match anything, such as a school that has since closed.
   const [filters, setFilters] = useState<DirectoryFilters>(() => ({

@@ -1,4 +1,4 @@
-import type { DistrictId } from "@/content/site";
+import { type DistrictId, districts } from "@/content/site";
 
 /** Who gets a profile, in the order the page lists them. Everyone else on the staff list is left out by the importer. */
 export const directoryGroups = [
@@ -50,6 +50,17 @@ export function normalize(text: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+/** Every site someone is assigned to, grouped by district for a menu. The sites in no district come last. */
+export function sitesByDistrict(entries: DirectoryEntry[]) {
+  const sites = new Map(
+    entries.flatMap((entry) => entry.sites.filter((site) => !site.districtwide).map((site) => [site.name, site] as const)),
+  );
+  const sorted = [...sites.values()].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+  return [...districts.map((d) => ({ id: d.id as string | null, label: d.name })), { id: null, label: "Other programs and offices" }]
+    .map((group) => ({ ...group, sites: sorted.filter((site) => site.district === group.id) }))
+    .filter((group) => group.sites.length > 0);
 }
 
 export type DirectoryFilters = { q: string; site: string; district: string; group: string };

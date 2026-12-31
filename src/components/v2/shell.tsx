@@ -16,7 +16,7 @@ function navFor(home: "/" | "/v2") {
     { href: home === "/v2" ? "/v2/about" : "/about-us", label: "About" },
     { href: home === "/v2" ? "/v2/careers" : "/careers", label: "Careers" },
     { href: "/directory", label: "Staff directory" },
-    { href: "/contact-us", label: "Contact" },
+    { href: home === "/v2" ? "/v2/contact" : "/contact-us", label: "Contact" },
   ];
 }
 
@@ -32,9 +32,9 @@ export function V2Shell({ home, children }: { home: "/" | "/v2"; children: React
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-ink-100 bg-white">
-        <div className="mx-auto flex h-20 max-w-[90rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-          <Link href={home} aria-label={`${org.shortName}, ${org.name}: home`} className="shrink-0">
-            <Image src="/brand/sccsc-logo-2026.png" alt="" width={1200} height={318} sizes="220px" loading="eager" className="h-11 w-auto sm:h-13" />
+        <div className="mx-auto flex h-20 max-w-[90rem] items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8 lg:px-12">
+          <Link href={home} aria-label={`${org.shortName}, ${org.name}: home`} className="min-w-0">
+            <Image src="/brand/sccsc-logo-2026.png" alt="" width={1200} height={318} sizes="220px" loading="eager" className="h-11 w-auto object-contain object-left sm:h-13" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
             {nav.map((item) => (
@@ -47,7 +47,7 @@ export function V2Shell({ home, children }: { home: "/" | "/v2"; children: React
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link href="/donate" className="bg-brand-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-700">
               Donate
             </Link>

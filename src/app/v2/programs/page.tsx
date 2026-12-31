@@ -168,7 +168,7 @@ function YouthWorkforce() {
             Interns also help run Twin Rivers events, such as Math Bowl, Chopped Challenge, Center Stage and Family Fun Day.
           </p>
           <div {...rise(1)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <Link href="/contact-us" className={cx(button, "bg-white text-accent-600 hover:bg-accent-50")}>
+            <Link href="/v2/contact#message" className={cx(button, "bg-white text-accent-600 hover:bg-accent-50")}>
               Ask about joining <ArrowRight className="size-5" />
             </Link>
             <TextLink href="/programs/youth-workforce-program-sacramento" tone="white">
@@ -289,7 +289,7 @@ function Help() {
           >
             {org.phone}
           </a>
-          <TextLink href="/contact-us">Send us a message</TextLink>
+          <TextLink href="/v2/contact#message">Send us a message</TextLink>
         </div>
       </div>
     </section>
